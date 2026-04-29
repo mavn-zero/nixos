@@ -24,11 +24,11 @@
   # --- GIT CONFIG ---
   programs.git = {
     enable = true;
-    userName = "Mavn";
-    userEmail = "mavn.arc@gmail.com";
-    extraConfig = {
-      init.defaultBranch = "main";
-      core.whitespace = "fix,-indent-with-non-tab,trailing-space,cr-at-eol";
+    settings = {
+      user = {
+        name = "mavn-zero";
+        email = "mavn.arc@gmail.com"; # No more @google.com
+      };
     };
   };
 
