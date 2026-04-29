@@ -43,7 +43,7 @@
         owner = "uhs-robert";
         repo = "recycle-bin.yazi";
         rev = "main"; 
-        sha256 = "sha256-n6V/DTo5uT8Xk+5n3rS8r8R3S+B3R0T8S+B3R0T8S+B="; # Replace with actual hash
+        sha256 = "sha256-lpxTGWA15szM5VJ+qvV2+GTg7HXiZaZfyWyjeNMsTSM=";
       };
     };
 
