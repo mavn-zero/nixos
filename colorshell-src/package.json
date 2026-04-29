@@ -1,0 +1,21 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "name": "colorshell",
+    "version": "2.1.2",
+    "packageManager": "pnpm@10.12.1",
+    "scripts": {
+        "types": "sh ./scripts/types.sh",
+        "dev": "sh ./scripts/build.sh -d && sh ./scripts/start.sh",
+        "start": "sh ./scripts/start.sh",
+        "clean": "sh ./scripts/clean.sh",
+        "build": "sh ./scripts/build.sh",
+        "build:release": "sh ./scripts/release.sh",
+        "sync-config": "sh ./scripts/sync-config.sh"
+    },
+    "devDependencies": {
+        "ags": "file:/usr/share/ags/js",
+        "esbuild": "^0.28.0",
+        "fuse.js": "^7.1.0",
+        "gnim-utils": "github:retrozinndev/gnim-utils"
+    }
+}
