@@ -3,9 +3,21 @@
 {
   imports = [ ./hardware-configuration.nix ./nvim.nix ./zsh.nix ];
 
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    substituters = [
+      "https://cache.nixos.org"
+      "https://ags.cachix.org"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "ags.cachix.org-1:naBytBUIl9BPCYpMshT6O7Ww19D+MD6vDskq7Wnt16g="
+    ];
+  };
+
   # --- CORE SYSTEM ---
   nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  # (Removed experimental-features from here since they are in nix.settings above now)
   
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
