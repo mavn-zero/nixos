@@ -89,7 +89,7 @@
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
     # Shell & Theme
-    inputs.colorshell.packages.${pkgs.system}.default
+    inputs.colorshell.packages.${pkgs.stdenv.hostPlatform.system}.default
     pywal16            
     awww                
     brightnessctl      
