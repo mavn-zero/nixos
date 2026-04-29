@@ -4,10 +4,12 @@ import { Accessor, createBinding, createComputed, createRoot, getScope } from "a
 import { omitObjectKeys } from "../modules/utils";
 import GObject, { gtype, property, register, signal } from "ags/gobject";
 
+const { TOP, LEFT, BOTTOM, RIGHT } = Astal.WindowAnchor;
 
+// RENAME: Class is now ClshPopupWindow to avoid name collision
 @register({ GTypeName: "ClshPopupWindow" })
-export class PopupWindow extends Astal.Window {
-    declare $signals: PopupWindow.SignalSignatures;
+export class ClshPopupWindow extends Astal.Window {
+    declare $signals: ClshPopupWindow.SignalSignatures;
 
     #bg: Astal.Window;
 
@@ -31,7 +33,7 @@ export class PopupWindow extends Astal.Window {
     @property(gtype<string|null>(String))
     backgroundCss: string|null = null;
 
-    constructor(props: Partial<PopupWindow.ConstructorProps>) {
+    constructor(props: Partial<ClshPopupWindow.ConstructorProps>) {
         super({
             cssName: "popupwindow",
             layer: Astal.Layer.OVERLAY,
@@ -54,28 +56,8 @@ export class PopupWindow extends Astal.Window {
             layer: createBinding(this, "layer"),
             keymode: Astal.Keymode.NONE,
             attach: this,
-            
         });
         this.#bg.hide();
-
-        this.conns.set(gestureClick, gestureClick.connect("released", () => {
-            if(clickedInside) {
-                clickedInside = false;
-                return;
-            }
-
-            props.actionClickedOutside!(self);
-        }));
-
-        this.conns.set(keyController, keyController.connect("key-pressed", (_, keyval, keycode) => {
-            if(keyval === Gdk.KEY_Escape) {
-
-                this.emit("clicked-outside");
-                return;
-            }
-
-            this.emit("key-pressed", keyval, keycode);
-        }));
     }
 
     hide(): void {
@@ -97,7 +79,8 @@ export class PopupWindow extends Astal.Window {
     }
 }
 
-export namespace PopupWindow {
+// Rename namespace to match the class
+export namespace ClshPopupWindow {
     export interface ConstructorProps extends Omit<
         Astal.Window.ConstructorProps,
         "anchor"
@@ -113,6 +96,15 @@ export namespace PopupWindow {
     }
 }
 
+export interface PopupWindowProps extends Astal.Window.ConstructorProps {
+    actionKeyPressed?: (self: Astal.Window, keyval: number, keycode: number) => void;
+    actionClickedOutside?: (self: Astal.Window) => void;
+    actionClosed?: (self: Astal.Window) => void;
+    cssBackgroundWindow?: string;
+    children?: JSX.Element;
+}
+
+// NAME RESTORED: Now other files like runner/index.tsx won't break
 export function PopupWindow(props: PopupWindowProps): GObject.Object {
     props.visible ??= true;
     props.layer ??= Astal.Layer.OVERLAY;
