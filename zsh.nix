@@ -13,28 +13,22 @@
 
     # --- ALIASES ---
     shellAliases = {
-      # The Sudoedit Shortcut
       snvim = "sudoedit";
-      
-      # Maintenance
       rebuild = "sudo nixos-rebuild switch --flake .#KAAJU --impure";
       clean = "sudo nix-collect-garbage -d && sudo nix-store --optimise";
-      
-      # Quality of Life
       v = "nvim";
       ls = "eza --icons"; 
     };
 
     # --- SHELL INIT ---
     interactiveShellInit = ''
-      # 1. Set Neovim as the system-wide editor for sudoedit
       export SUDO_EDITOR="nvim"
       export MANPAGER='nvim +Man!'
 
-      # 2. Fastfetch (Runs every time you open Ghostty)
+      # Fastfetch on launch
       fastfetch
 
-      # 3. Yazi Function
+      # Yazi Function
       function y() {
         local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
         yazi "$@" --cwd-file="$tmp"
@@ -43,10 +37,14 @@
         fi
         rm -f -- "$tmp"
       }
-
-      # 4. Tool Initializations
-      eval "$(zoxide init zsh)"
-      eval "$(starship init zsh)"
     '';
+  };
+
+  # --- DECLARATIVE PROMPT & NAVIGATION ---
+  # This automatically handles the zsh 'eval' setup silently
+  programs.starship.enable = true;
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
   };
 }

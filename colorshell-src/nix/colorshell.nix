@@ -16,7 +16,7 @@
   dart-sass,
   socat,
   fcitx5,
-  libglycin-gtk4,
+  libglycin,
   glycin-loaders,
 }:
 let
@@ -124,7 +124,7 @@ buildNpmPackage (finalAttrs: {
     glib
     gjs
     libadwaita
-    libglycin-gtk4
+    libglycin
     glycin-loaders
     inputs'.astal.packages.astal4
     inputs'.astal.packages.apps

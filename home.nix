@@ -3,9 +3,17 @@
 {
   home.username = "mavn";
   home.homeDirectory = "/home/mavn";
-  home.stateVersion = "25.11"; 
+  home.stateVersion = "25.11";
 
-  # --- CURSOR CONFIG ---
+  # --- SESSION VARIABLES (The Stealth Icon Fix) ---
+  home.sessionVariables = {
+    XCURSOR_THEME = "GoogleDot-Blue";
+    XCURSOR_SIZE = "24";
+    # Routes apps to your icon themes without forcing a GTK layout takeover
+    XDG_DATA_DIRS = "$GDK_PIXBUF_MODULE_FILE:$XDG_DATA_DIRS";
+  };
+
+  # --- CURSOR ---
   home.pointerCursor = {
     gtk.enable = true;
     x11.enable = true;
@@ -21,81 +29,58 @@
     };
   };
 
-  # --- GIT CONFIG ---
-  programs.git = {
-    enable = true;
-    settings = {
-      user = {
+  # --- PROGRAMS ---
+  programs = {
+    home-manager.enable = true;
+
+    git = {
+      enable = true;
+      settings.user = {
         name = "mavn-zero";
-        email = "mavn.arc@gmail.com"; # No more @google.com
+        email = "mavn.arc@gmail.com";
       };
     };
-  };
 
-  # --- YAZI CONFIG ---
-  programs.yazi = {
-    enable = true;
-    # enableBashIntegration = true; # Optional: auto-cd on quit
-    enableZshIntegration = true;
+    ghostty.enable = true;
 
-    plugins = {
-      recycle-bin = pkgs.fetchFromGitHub {
+    yazi = {
+      enable = true;
+      enableZshIntegration = true;
+      plugins.recycle-bin = pkgs.fetchFromGitHub {
         owner = "uhs-robert";
         repo = "recycle-bin.yazi";
         rev = "main"; 
         sha256 = "sha256-lpxTGWA15szM5VJ+qvV2+GTg7HXiZaZfyWyjeNMsTSM=";
       };
-    };
-
-    keymap = {
-      manager.prepend_keymap = [
-        {
-          on = [ "R" ];
-          run = "plugin recycle-bin";
-          desc = "Open Recycle Bin";
-        }
+      keymap.mgr.prepend_keymap = [
+        { on = [ "R" ]; run = "plugin recycle-bin"; desc = "Open Recycle Bin"; }
       ];
     };
-  };
-
-  # --- GHOSTTY CONFIG ---
-  programs.ghostty = {
-    enable = true;
   };
 
   # --- PACKAGES ---
   home.packages = with pkgs; [
     # Dev Tools
-    clang 
-    gnumake 
-    cmake 
-    python3
-    android-tools
+    clang gnumake cmake python3 android-tools
     
-    # UI & Terminal Essentials
-    eza      
-    ripgrep  
-    lazygit  
-    fzf      
-    trash-cli # Required dependency for the recycle-bin plugin Yazi
+    # CLI Essentials
+    eza ripgrep lazygit fzf trash-cli inotify-tools
     
-    # Apps
-    mpv 
-    imv 
-    ani-cli 
-    blender
-    yt-dlp
-    zathura 
+    # Media & Apps
+    mpv imv ani-cli blender yt-dlp zathura
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
-    # Shell & Theme
+    # Desktop Environment & Shell
     inputs.colorshell.packages.${pkgs.stdenv.hostPlatform.system}.default
-    pywal16            
-    awww                
-    brightnessctl      
-    pamixer            
-    inotify-tools      
+    uwsm pywal16 swww brightnessctl pamixer
+    
+    # System UI Fixes (Album Art & Fallback Icons)
+    glycin-loaders loupe
+    papirus-icon-theme adwaita-icon-theme
   ];
 
-  programs.home-manager.enable = true;
+  # --- SYSTEMD RULES (Colorshell Socket) ---
+  systemd.user.tmpfiles.rules = [
+    "d %t/colorshell 0700 - - -"
+  ];
 }
