@@ -3,10 +3,10 @@
 {
   programs.zsh = {
     enable = true;
-    autosuggestions.enable = true;
+    autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     
-    ohMyZsh = {
+    oh-my-zsh = {
       enable = true;
       plugins = [ "git" "sudo" "extract" ];
     };
@@ -21,7 +21,7 @@
     };
 
     # --- SHELL INIT ---
-    interactiveShellInit = ''
+    initContent = ''
       export SUDO_EDITOR="nvim"
       export MANPAGER='nvim +Man!'
 
@@ -41,7 +41,6 @@
   };
 
   # --- DECLARATIVE PROMPT & NAVIGATION ---
-  # This automatically handles the zsh 'eval' setup silently
   programs.starship.enable = true;
   programs.zoxide = {
     enable = true;

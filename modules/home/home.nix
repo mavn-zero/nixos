@@ -1,15 +1,20 @@
 { pkgs, lib, inputs, ... }:
 
 {
+  imports = [
+    ./ghostty.nix
+    ./nvim.nix
+    ./yazi.nix
+    ./zsh.nix
+  ];
+
   home.username = "mavn";
   home.homeDirectory = "/home/mavn";
   home.stateVersion = "25.11";
 
-  # --- SESSION VARIABLES (The Stealth Icon Fix) ---
   home.sessionVariables = {
     XCURSOR_THEME = "GoogleDot-Blue";
     XCURSOR_SIZE = "24";
-    # Routes apps to your icon themes without forcing a GTK layout takeover
     XDG_DATA_DIRS = "$GDK_PIXBUF_MODULE_FILE:$XDG_DATA_DIRS";
   };
 
@@ -21,7 +26,7 @@
     size = 24;
     package = pkgs.stdenv.mkDerivation {
       name = "GoogleDot-Blue";
-      src = ./themes/cursors/GoogleDot-Blue; 
+      src = ../themes/cursors/GoogleDot-Blue; 
       installPhase = ''
         mkdir -p $out/share/icons/GoogleDot-Blue
         cp -r . $out/share/icons/GoogleDot-Blue
@@ -39,22 +44,6 @@
         name = "mavn-zero";
         email = "mavn.arc@gmail.com";
       };
-    };
-
-    ghostty.enable = true;
-
-    yazi = {
-      enable = true;
-      enableZshIntegration = true;
-      plugins.recycle-bin = pkgs.fetchFromGitHub {
-        owner = "uhs-robert";
-        repo = "recycle-bin.yazi";
-        rev = "main"; 
-        sha256 = "sha256-lpxTGWA15szM5VJ+qvV2+GTg7HXiZaZfyWyjeNMsTSM=";
-      };
-      keymap.mgr.prepend_keymap = [
-        { on = [ "R" ]; run = "plugin recycle-bin"; desc = "Open Recycle Bin"; }
-      ];
     };
   };
 
@@ -75,6 +64,7 @@
     uwsm pywal16 swww brightnessctl pamixer
     
     # System UI Fixes (Album Art & Fallback Icons)
+    fastfetch tree
     glycin-loaders loupe
     papirus-icon-theme adwaita-icon-theme
   ];

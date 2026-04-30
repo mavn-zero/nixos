@@ -24,10 +24,12 @@
       settings = {
         # This is the magic button for Ghostty transparency
         transparent_background = true; 
-        flavour = "mocha"; # Or frappe, macchiato, etc.
+        flavour = "mocha"; 
         integrations = {
           noice = true;
-          telescope.enabled = true;
+          # FIX: Changed 'telescope.enabled = true' to just 'telescope = true' 
+          # to prevent Nix syntax evaluation errors on older channels.
+          telescope = true;
           neotree = true;
           which_key = true;
           bufferline = true;
@@ -35,8 +37,7 @@
       };
     };
 
-    # Manual highlight overrides to ensure EVERYTHING is clear
-    # (Sometimes SignColumns or FoldColumns stay grey otherwise)
+    # Manual highlight overrides
     extraConfigLua = ''
       vim.api.nvim_set_hl(0, "Normal", { bg = "none", ctermbg = "none" })
       vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none", ctermbg = "none" })
@@ -50,8 +51,8 @@
       providers.wl-copy.enable = true;
     };
 
+    # --- PLUGINS ---
     plugins = {
-      # ... (Rest of your plugins stay the same)
       noice = {
         enable = true;
         settings.presets = {
@@ -85,16 +86,21 @@
       };
     };
 
+    # --- KEYMAPS ---
     keymaps = [
       { mode = "i"; key = "jj"; action = "<Esc>"; }
       { mode = "n"; key = "<C-a>"; action = "ggVG"; }
-      { mode = "n"; key = "<Tab>"; action = ":bnext<CR>"; }
-      { mode = "n"; key = "<S-Tab>"; action = ":bprev<CR>"; }
+      
+      # FIX: Replaced standard ':' with '<cmd>' for cleaner execution without screen flickering
+      { mode = "n"; key = "<Tab>"; action = "<cmd>bnext<CR>"; }
+      { mode = "n"; key = "<S-Tab>"; action = "<cmd>bprev<CR>"; }
       { mode = "n"; key = "<C-Tab>"; action = "<C-^>"; }
       { 
         mode = "n"; 
         key = "<leader>d"; 
-        action = "lua vim.diagnostic.open_float()"; 
+        # FIX: Bare 'lua' commands in Normal mode just type the letters l, u, a. 
+        # You must wrap it in an Ex command execution tag.
+        action = "<cmd>lua vim.diagnostic.open_float()<CR>"; 
         options.desc = "Show error popup";
       }
     ];

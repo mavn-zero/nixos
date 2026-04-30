@@ -56,11 +56,11 @@
         ]
       },
       "locked": {
-        "path": "./colorshell-src",
+        "path": "./modules/mavnix",
         "type": "path"
       },
       "original": {
-        "path": "./colorshell-src",
+        "path": "./modules/mavnix",
         "type": "path"
       },
       "parent": []

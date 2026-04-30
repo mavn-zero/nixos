@@ -1,7 +1,7 @@
 { config, lib, pkgs, inputs, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ./nvim.nix ./zsh.nix ];
+  imports = [ ./hardware-configuration.nix ];
 
   # --- NIX SETTINGS ---
   nix.settings = {
@@ -22,7 +22,7 @@
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelParams = [ "nvidia-drm.modeset=1" ]; # Force Nvidia modesetting early
+    kernelParams = [ "nvidia-drm.modeset=1" ]; 
   };
 
   # --- SYSTEM CORE ---
@@ -56,7 +56,7 @@
   services.xserver.enable = true; 
   services.displayManager.sddm = {
     enable = true;
-    wayland.enable = false; # X11 is more stable for hybrid laptop login screens
+    wayland.enable = false; 
     settings.General.DisplayServer = "x11";
   };
   programs.hyprland = {
@@ -65,7 +65,7 @@
   };
 
   # --- INPUT & BLUETOOTH ---
-  services.libinput.enable = true; # Asus Touchpad support
+  services.libinput.enable = true; 
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -83,6 +83,8 @@
   };
 
   # --- USERS ---
+  programs.zsh.enable = true;
+
   users.users.mavn = {
     isNormalUser = true; 
     description = "Mavn";
@@ -92,25 +94,21 @@
 
   # --- ENVIRONMENT VARIABLES ---
   environment.sessionVariables = {
-    WLR_NO_HARDWARE_CURSORS = "1";       # Nvidia cursor fix
-    NIXOS_OZONE_WL = "1";                # Force Electron apps to Wayland
-    WLR_RENDERER_ALLOW_SOFTWARE = "1";   # Fallback rendering
+    WLR_NO_HARDWARE_CURSORS = "1";       
+    NIXOS_OZONE_WL = "1";                
+    WLR_RENDERER_ALLOW_SOFTWARE = "1";   
   };
 
-  # --- SYSTEM PACKAGES ---
-  programs.starship.enable = true;
-  
+  # --- SYSTEM PACKAGES (Only Bare Metal Survival Tools) ---
   environment.systemPackages = with pkgs; [
-    # Basic Utilities
-    btop fastfetch ghostty git yazi zoxide fzf libnotify tree
-    
-    # Hyprland Ecosystem
-    grim slurp swappy wl-clipboard
-    hyprpaper cliphist hypridle hyprsunset
-    pamixer playerctl brightnessctl
+    git 
+    wget 
+    curl 
+    vim
+    tree
   ];
 
-  # --- FONTS ---
+  # --- FONTS (System-wide UI requirements) ---
   fonts = {
     packages = with pkgs; [
       nerd-fonts.symbols-only
