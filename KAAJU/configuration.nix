@@ -101,11 +101,14 @@
 
   # --- SYSTEM PACKAGES (Only Bare Metal Survival Tools) ---
   environment.systemPackages = with pkgs; [
-    git 
-    wget 
     curl 
-    vim
+    git 
+    hypridle
+    hyprlock
+    man
     tree
+    vim
+    wget 
   ];
 
   # --- FONTS (System-wide UI requirements) ---

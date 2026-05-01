@@ -56,6 +56,7 @@
     eza ripgrep lazygit fzf trash-cli inotify-tools
     
     # Media & Apps
+    lollypop
     mpv imv ani-cli blender yt-dlp zathura
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 

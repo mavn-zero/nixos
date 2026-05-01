@@ -22,6 +22,8 @@
 
     # --- SHELL INIT ---
     initContent = ''
+      export MANPAGER="nvim +Man!"
+
       export SUDO_EDITOR="nvim"
       export MANPAGER='nvim +Man!'
 
