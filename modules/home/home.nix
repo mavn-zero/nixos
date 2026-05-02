@@ -57,6 +57,7 @@
     
     # Media & Apps
     lollypop
+    steam
     mpv imv ani-cli blender yt-dlp zathura
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
