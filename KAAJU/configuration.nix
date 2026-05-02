@@ -1,7 +1,7 @@
 { config, lib, pkgs, inputs, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [ ./hardware-configuration.nix inputs.silentSDDM.nixosModules.default ];
 
   # --- NIX SETTINGS ---
   nix.settings = {
@@ -59,6 +59,12 @@
     wayland.enable = false; 
     settings.General.DisplayServer = "x11";
   };
+
+  programs.silentSDDM = {
+    enable = true;
+    theme = "rei"; 
+  };
+
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;

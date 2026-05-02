@@ -50,7 +50,7 @@
   # --- PACKAGES ---
   home.packages = with pkgs; [
     # Dev Tools
-    clang gnumake cmake python3 android-tools
+    clang gnumake cmake python3 android-tools btop
     
     # CLI Essentials
     eza ripgrep lazygit fzf trash-cli inotify-tools
