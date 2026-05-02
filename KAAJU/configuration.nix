@@ -107,14 +107,18 @@
 
   # --- SYSTEM PACKAGES (Only Bare Metal Survival Tools) ---
   environment.systemPackages = with pkgs; [
+    brightnessctl
+    cliphist
     curl 
     git 
     hypridle
     hyprlock
+    hyprsunset
     man
     tree
     vim
     wget 
+    wl-clipboard
   ];
 
   # --- FONTS (System-wide UI requirements) ---
@@ -129,6 +133,13 @@
       sansSerif = [ "Cantarell" "Noto Sans" ];
       monospace = [ "JetBrainsMono Nerd Font" ];
     };
+  };
+
+  programs.steam = {
+  enable = true; # Installing steam
+  remotePlay.openFirewall = false; # Open ports in the firewall for Steam Remote Play
+  dedicatedServer.openFirewall = false; # Open ports in the firewall for Source Dedicated Server
+  localNetworkGameTransfers.openFirewall = false; # Open ports in the firewall for Steam Local Network Game Transfers
   };
 
   # --- STORAGE ---

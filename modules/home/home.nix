@@ -56,20 +56,23 @@
     eza ripgrep lazygit fzf trash-cli inotify-tools
     
     # Media & Apps
+    ani-cli yt-dlp
+    blender
     lollypop
-    steam
-    mpv imv ani-cli blender yt-dlp zathura
+    mpv imv 
+    zathura
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
     # Desktop Environment & Shell
     inputs.colorshell.packages.${pkgs.stdenv.hostPlatform.system}.default
-    uwsm pywal16 swww brightnessctl pamixer
+    uwsm pywal16 swww pamixer
     
     # System UI Fixes (Album Art & Fallback Icons)
     fastfetch tree
     glycin-loaders loupe
     papirus-icon-theme adwaita-icon-theme
   ];
+
 
   # --- SYSTEMD RULES (Colorshell Socket) ---
   systemd.user.tmpfiles.rules = [
