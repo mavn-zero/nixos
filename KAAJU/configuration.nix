@@ -33,6 +33,9 @@
   time.timeZone = "Asia/Kolkata";
   services.timesyncd.enable = true;
 
+  services.asusd.enable = true;
+  services.asusd.enableUserService = true;
+
   # --- HARDWARE & GRAPHICS (NVIDIA PRIME) ---
   hardware.graphics = {
     enable = true;
