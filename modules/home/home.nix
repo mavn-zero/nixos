@@ -60,6 +60,7 @@
     blender
     lollypop
     mpv imv 
+    vesktop
     zathura
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
@@ -68,6 +69,7 @@
     uwsm pywal16 swww pamixer
     
     # System UI Fixes (Album Art & Fallback Icons)
+    exiftool
     fastfetch tree
     glycin-loaders loupe
     papirus-icon-theme adwaita-icon-theme

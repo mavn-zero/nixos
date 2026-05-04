@@ -121,6 +121,17 @@
     wl-clipboard
   ];
 
+  services.logind.settings.Login = {
+    # Lid events
+    lidSwitch = "ignore";
+    lidSwitchDocked = "ignore";
+    lidSwitchExternalPower = "ignore";
+    
+    # Power button
+    HandlePowerKey = "suspend";
+    LidSwitchIgnoreInhibit = "no";
+  };
+
   # --- FONTS (System-wide UI requirements) ---
   fonts = {
     packages = with pkgs; [

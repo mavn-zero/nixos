@@ -17,9 +17,14 @@
     keymap = {
       mgr.prepend_keymap = [
         {
-          on = [ "R" ];
-          run = "plugin recycle-bin";
-          desc = "Open Recycle Bin";
+          on = [ "T" ];
+          run = "shell 'ghostty -e trash-restore' --block";
+          desc = "Restore from trash";
+        }
+        {
+          on = [ "g" "m" ];
+          run = "cd /data/Music/";
+          desc = "Go to Music";
         }
       ];
     };
