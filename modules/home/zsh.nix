@@ -27,9 +27,6 @@
       export SUDO_EDITOR="nvim"
       export MANPAGER='nvim +Man!'
 
-      # Fastfetch on launch
-      fastfetch
-
       # Yazi Function
       function y() {
         local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"

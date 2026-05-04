@@ -61,12 +61,21 @@
           long_message_to_split = true;
         };
       };
-      notify.enable = true;
+      
+      notify = {
+        enable = true;
+        # FIX: Explicitly set the background color to satisfy the plugin's transparency requirement
+        settings = {
+          background_colour = "#000000"; 
+        };
+      };
+
       lualine.enable = true;
       bufferline = {
         enable = true;
         settings.options.always_show_bufferline = false;
       };
+
       neo-tree.enable = true;
       telescope.enable = true;
       treesitter.enable = true;

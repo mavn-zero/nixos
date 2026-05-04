@@ -22,7 +22,7 @@
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
     kernelPackages = pkgs.linuxPackages_latest;
-    kernelParams = [ "nvidia-drm.modeset=1" ]; 
+    kernelParams = [ "nvidia-drm.modeset=1" "acpi_enforce_resources=lax" ]; 
   };
 
   # --- SYSTEM CORE ---
@@ -42,6 +42,8 @@
     enable32Bit = true;
   };
   services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.opentabletdriver.enable = true; # For wacom tablet
   
   hardware.nvidia = {
     modesetting.enable = true;
@@ -54,6 +56,15 @@
       nvidiaBusId = "PCI:1:0:0";
     };
   };
+
+  # Fingerprint sensor support
+# services.fprintd = {
+#   enable = true;
+#   tod = {
+#     enable = true;
+#     driver = pkgs.libfprint-2-tod1-elan;
+#   };
+# };
 
   # --- DISPLAY MANAGER & HYPRLAND ---
   services.xserver.enable = true; 
@@ -117,8 +128,11 @@
     hypridle
     hyprlock
     hyprsunset
+    lm_sensors
     man
+    pciutils
     tree
+    usbutils
     vim
     wget 
     wl-clipboard
