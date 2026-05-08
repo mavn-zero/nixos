@@ -19,6 +19,8 @@
 
     extraPackages = with pkgs; [
       nodePackages.prettier
+      nodePackages.typescript
+      nodePackages.typescript-language-server
       black
       nixfmt-rfc-style
       imagemagick
@@ -154,6 +156,8 @@
           formatters_by_ft = {
             javascript = [ "prettier" ];
             typescript = [ "prettier" ];
+            javascriptreact = [ "prettier" ];
+            typescriptreact = [ "prettier" ];
             css = [ "prettier" ];
             html = [ "prettier" ];
             json = [ "prettier" ];
@@ -172,6 +176,7 @@
         servers = {
           clangd.enable = true;
           pyright.enable = true;
+          ts_ls.enable = true;
           nixd = {
             enable = true;
             settings.formatting.command = [ "true" ];
