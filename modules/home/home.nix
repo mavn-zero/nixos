@@ -78,7 +78,6 @@
     lollypop
     mpv
     imv
-    localsend
     vesktop
     zathura
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
