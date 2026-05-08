@@ -1,11 +1,17 @@
-{ pkgs, lib, inputs, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 
 {
   imports = [
-    ./ghostty.nix
-    ./nvim.nix
-    ./yazi.nix
-    ./zsh.nix
+    ./packages/kitty.nix
+    ./packages/nvim.nix
+    ./packages/yazi.nix
+    ./packages/zathura.nix
+    ./packages/zsh.nix
   ];
 
   home.username = "mavn";
@@ -22,11 +28,11 @@
   home.pointerCursor = {
     gtk.enable = true;
     x11.enable = true;
-    name = "GoogleDot-Blue"; 
+    name = "GoogleDot-Blue";
     size = 24;
     package = pkgs.stdenv.mkDerivation {
       name = "GoogleDot-Blue";
-      src = ../themes/cursors/GoogleDot-Blue; 
+      src = ../themes/cursors/GoogleDot-Blue;
       installPhase = ''
         mkdir -p $out/share/icons/GoogleDot-Blue
         cp -r . $out/share/icons/GoogleDot-Blue
@@ -50,31 +56,57 @@
   # --- PACKAGES ---
   home.packages = with pkgs; [
     # Dev Tools
-    clang gnumake cmake python3 android-tools btop
-    
+    clang
+    gnumake
+    cmake
+    python3
+    android-tools
+    btop
+
     # CLI Essentials
-    eza ripgrep lazygit fzf trash-cli inotify-tools
-    
+    eza
+    ripgrep
+    lazygit
+    fzf
+    trash-cli
+    inotify-tools
+
     # Media & Apps
-    ani-cli yt-dlp
+    ani-cli
+    yt-dlp
     blender
     lollypop
-    mpv imv 
+    mpv
+    imv
+    localsend
     vesktop
     zathura
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
     # Desktop Environment & Shell
     inputs.colorshell.packages.${pkgs.stdenv.hostPlatform.system}.default
-    uwsm pywal16 swww pamixer
-    
+    uwsm
+    pywal16
+    swww
+    pamixer
+
     # System UI Fixes (Album Art & Fallback Icons)
     exiftool
-    fastfetch tree
-    glycin-loaders loupe
-    papirus-icon-theme adwaita-icon-theme
+    fastfetch
+    tree
+    glycin-loaders
+    loupe
+    papirus-icon-theme
+    adwaita-icon-theme
   ];
 
+  programs.mpv = {
+    enable = true;
+    config = {
+      save-position-on-quit = true;
+      hwdec = "auto";
+    };
+  };
 
   # --- SYSTEMD RULES (Colorshell Socket) ---
   systemd.user.tmpfiles.rules = [
