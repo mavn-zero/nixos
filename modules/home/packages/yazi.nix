@@ -27,7 +27,7 @@
             "g"
             "p"
           ];
-          run = "cd /data/Pictures/";
+          run = "cd ~/data/Pictures";
           desc = "Go to Pictures";
         }
         {
@@ -35,7 +35,7 @@
             "g"
             "v"
           ];
-          run = "cd /data/Videos/";
+          run = "cd ~/data/Videos";
           desc = "Go to Videos";
         }
         {
@@ -43,7 +43,7 @@
             "g"
             "m"
           ];
-          run = "cd /data/Music/";
+          run = "cd ~/data/Music";
           desc = "Go to Music";
         }
         {
