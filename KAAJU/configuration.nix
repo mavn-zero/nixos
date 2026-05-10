@@ -139,23 +139,32 @@
     WLR_RENDERER_ALLOW_SOFTWARE = "1";
   };
 
-  # --- SYSTEM PACKAGES (Only Bare Metal Survival Tools) ---
+  # SYSTEM PACKAGES
   environment.systemPackages = with pkgs; [
-    brightnessctl
-    cliphist
-    curl
-    git
-    hypridle
-    hyprlock
-    hyprsunset
-    lm_sensors
-    man
-    pciutils
-    tree
-    usbutils
-    vim
-    wget
-    wl-clipboard
+    vim # Emergency editor
+    git # Essential for managing this flake/config
+    curl # Basic networking tool
+    wget # Basic networking tool
+    tree # Quick directory visualization
+
+    pciutils # lspci - check hardware on the PCI bus
+    usbutils # lsusb - check connected USB devices
+    lm_sensors # sensors - monitor CPU temps and fan speeds
+    brightnessctl # Control screen backlight from CLI/scripts
+
+    nmap # Network discovery and security auditing
+    tcpdump # CLI packet analyzer for traffic troubleshooting
+    dig # DNS lookup utility
+
+    wl-clipboard # copy/paste support for the terminal
+    cliphist # Clipboard history manager (required for your workflow)
+    hypridle # Idle management daemon
+    hyprlock # Screen locker
+    hyprsunset # Blue light filter/gamma adjustment
+    xdg-utils # Handlers for opening URLs and file types
+    libnotify # Required for notify-send (system alerts)
+
+    polkit_gnome # Auth agent for GUI elevation (if you decide to use it)
   ];
 
   services.logind.settings.Login = {
