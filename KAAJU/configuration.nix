@@ -58,7 +58,7 @@
   };
   services.xserver.videoDrivers = [ "nvidia" ];
 
-  hardware.opentabletdriver.enable = true; # For wacom tablet
+  services.xserver.wacom.enable = true;
 
   hardware.nvidia = {
     modesetting.enable = true;
