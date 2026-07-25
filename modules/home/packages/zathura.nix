@@ -6,6 +6,10 @@
 
     mappings = {
       "i" = "recolor";
+      "j" = "feedkeys <C-Down>";
+      "k" = "feedkeys <C-Up>";
+      "h" = "feedkeys <C-Left>";
+      "l" = "feedkeys <C-Right>";
     };
 
     options = {

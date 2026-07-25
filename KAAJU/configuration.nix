@@ -33,7 +33,7 @@
   boot = {
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = pkgs.linuxPackages;
     kernelParams = [
       "nvidia-drm.modeset=1"
       "acpi_enforce_resources=lax"
@@ -44,6 +44,10 @@
   networking = {
     hostName = "KAAJU";
     networkmanager.enable = true;
+    firewall = {
+      enable = true;
+      allowedTCPPorts = [ 2234 ];
+    };
   };
   time.timeZone = "Asia/Kolkata";
   services.timesyncd.enable = true;
@@ -153,8 +157,8 @@
     brightnessctl # Control screen backlight from CLI/scripts
 
     nmap # Network discovery and security auditing
-    tcpdump # CLI packet analyzer for traffic troubleshooting
-    dig # DNS lookup utility
+    # tcpdump # CLI packet analyzer for traffic troubleshooting
+    # dig # DNS lookup utility
 
     wl-clipboard # copy/paste support for the terminal
     cliphist # Clipboard history manager (required for your workflow)
@@ -198,6 +202,10 @@
     dedicatedServer.openFirewall = false; # Open ports in the firewall for Source Dedicated Server
     localNetworkGameTransfers.openFirewall = false; # Open ports in the firewall for Steam Local Network Game Transfers
   };
+  programs.localsend = {
+    enable = true;
+    openFirewall = true; # Opens port 53317 for receiving files
+  };
 
   # --- STORAGE ---
   fileSystems."/home/mavn/data" = {
@@ -205,7 +213,9 @@
     fsType = "ext4";
     options = [
       "defaults"
+      "exec"
       "nofail"
+      "noatime"
       "user"
     ];
   };
