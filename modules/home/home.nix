@@ -41,15 +41,21 @@
   };
 
   # --- PROGRAMS ---
-  programs = {
-    home-manager.enable = true;
+  programs.home-manager.enable = true;
 
-    git = {
-      enable = true;
-      settings.user = {
-        name = "mavn-zero";
-        email = "mavn.arc@gmail.com";
-      };
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "mavn-zero";
+      email = "mavn.arc@gmail.com";
+    };
+  };
+
+  programs.mpv = {
+    enable = true;
+    config = {
+      save-position-on-quit = true;
+      hwdec = "auto";
     };
   };
 
@@ -59,17 +65,18 @@
     android-tools # ADB and fastboot for Android device debugging/sideloading
     scrcpy
     btop # Visual system monitor (CPU, RAM, Network, I/O)
-    clang # C/C++ compiler (essential for C projects/vivas)
+    # clang # C/C++ compiler (essential for C projects/vivas)
     gnumake # Build automation tool for parsing Makefiles
     cmake # Cross-platform build system generator
     python3 # Standard Python interpreter for scripts and tooling
+    gcc
 
     # CLI Essentials
     lazygit # Terminal UI for Git (makes staging and committing faster)
     fzf # Command-line fuzzy finder for history, files, and scripts
     trash-cli # Safe file deletion (moves to trash instead of 'rm -rf')
-    # inotify-tools # Monitors file system events (useful for auto-reloading scripts)
     yt-dlp # Advanced CLI tool for downloading audio/video
+    inputs.caelestia-shell.packages."${pkgs.stdenv.hostPlatform.system}".with-cli
 
     # Media & Apps
     ani-cli # CLI tool to search and stream anime
@@ -81,17 +88,17 @@
     nicotine-plus # download music
     prismlauncher # A minecraft launcher
     swayimg # Image viewer for wayland
-    # vesktop # Discord client wrapper with Vencord built-in
     zathura # Keyboard-driven document viewer (excellent for EPUBs/PDFs)
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default # Zen browser flake
 
     # Desktop Environment & Shell (Hyprland / Wayland)
-    inputs.colorshell.packages.${pkgs.stdenv.hostPlatform.system}.default # Custom shell colors
     cava # Audio Visualizer
     uwsm # Universal Wayland Session Manager (handles Wayland startup)
     pywal16 # Generates terminal/system color palettes based on wallpapers
-    swww # Extremely fast, animated wallpaper daemon for Wayland
+    awww # Extremely fast, animated wallpaper daemon for Wayland
     pamixer # CLI volume control for PipeWire/PulseAudio (used in keybinds)
+    swappy # screenshot editor
+    libqalculate # math in shell
 
     # System UI Fixes (Album Art & Fallback Icons)
     exiftool # Reads/writes file metadata (often used for parsing media tags)
@@ -100,18 +107,5 @@
     loupe # Modern image viewer (GNOME default)
     papirus-icon-theme # Clean, flat icon theme to ensure apps have proper tray icons
     adwaita-icon-theme # Standard fallback icons (prevents missing icon squares in UI)
-  ];
-
-  programs.mpv = {
-    enable = true;
-    config = {
-      save-position-on-quit = true;
-      hwdec = "auto";
-    };
-  };
-
-  # --- SYSTEMD RULES (Colorshell Socket) ---
-  systemd.user.tmpfiles.rules = [
-    "d %t/colorshell 0700 - - -"
   ];
 }

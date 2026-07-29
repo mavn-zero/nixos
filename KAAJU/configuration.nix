@@ -20,11 +20,9 @@
     ];
     substituters = [
       "https://cache.nixos.org"
-      "https://ags.cachix.org"
     ];
     trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      "ags.cachix.org-1:naBytBUIl9BPCYpMshT6O7Ww19D+MD6vDskq7Wnt16g="
     ];
   };
   nixpkgs.config.allowUnfree = true;
@@ -53,7 +51,6 @@
   services.timesyncd.enable = true;
 
   services.asusd.enable = true;
-  services.asusd.enableUserService = true;
 
   # --- HARDWARE & GRAPHICS (NVIDIA PRIME) ---
   hardware.graphics = {
@@ -61,7 +58,6 @@
     enable32Bit = true;
   };
   services.xserver.videoDrivers = [ "nvidia" ];
-
   services.xserver.wacom.enable = true;
 
   hardware.nvidia = {
@@ -90,12 +86,12 @@
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = false;
-    settings.General.DisplayServer = "x11";
+    # settings.General.DisplayServer = "x11";   NOTE Last time it fixed SDDM
   };
 
   programs.silentSDDM = {
     enable = true;
-    theme = "rei";
+    theme = "default";
   };
 
   programs.hyprland = {
@@ -138,9 +134,9 @@
 
   # --- ENVIRONMENT VARIABLES ---
   environment.sessionVariables = {
-    WLR_NO_HARDWARE_CURSORS = "1";
+    # WLR_NO_HARDWARE_CURSORS = "1";  NOTE I did smthn to these two idk why
     NIXOS_OZONE_WL = "1";
-    WLR_RENDERER_ALLOW_SOFTWARE = "1";
+    # WLR_RENDERER_ALLOW_SOFTWARE = "1";
   };
 
   # SYSTEM PACKAGES
@@ -168,7 +164,7 @@
     xdg-utils # Handlers for opening URLs and file types
     libnotify # Required for notify-send (system alerts)
 
-    polkit_gnome # Auth agent for GUI elevation (if you decide to use it)
+    hyprpolkitagent # Auth agent for GUI elevation
   ];
 
   services.logind.settings.Login = {
@@ -186,6 +182,8 @@
       nerd-fonts.jetbrains-mono
       cantarell-fonts
       noto-fonts
+      material-symbols
+      nerd-fonts.caskaydia-cove
     ];
     fontconfig.defaultFonts = {
       sansSerif = [
@@ -220,5 +218,5 @@
     ];
   };
 
-  system.stateVersion = "25.11";
+  system.stateVersion = "25.11"; # version you installed NIX on for the first time. Helps in rollback
 }

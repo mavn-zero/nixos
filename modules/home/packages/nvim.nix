@@ -18,9 +18,9 @@
     };
 
     extraPackages = with pkgs; [
-      nodePackages.prettier
-      nodePackages.typescript
-      nodePackages.typescript-language-server
+      prettier
+      typescript
+      typescript-language-server
       black
       nixfmt-rfc-style
       imagemagick
