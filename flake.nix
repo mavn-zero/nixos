@@ -47,7 +47,7 @@
 
             home-manager.users.mavn = {
               imports = [
-                ./modules/home/home.nix
+                ./home/home.nix
                 nixvim.homeModules.nixvim
               ];
             };

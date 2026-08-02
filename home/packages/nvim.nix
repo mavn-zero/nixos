@@ -22,7 +22,7 @@
       typescript
       typescript-language-server
       black
-      nixfmt-rfc-style
+      nixfmt
       imagemagick
       ripgrep
       fd
