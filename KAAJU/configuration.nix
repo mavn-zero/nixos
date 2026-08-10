@@ -9,6 +9,7 @@
     ./kaaju.nix # More Hardware configuration
     ./packages.nix
     ./ricing.nix
+    ./nvf.nix
   ];
 
   # --- BOOT ---
@@ -16,6 +17,11 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages;
 
+  # --- NIX SETTINGS ---
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   # --- NETWORK ---
   networking.hostName = "KAAJU";
   networking.networkmanager.enable = true;

@@ -1,15 +1,13 @@
-{ config, ... }:
-
-{
+{config, ...}: {
   # Asus laptop daemon
   services.asusd.enable = true;
 
-  # Nvidia Prime & Graphics
+  # NVIDIA Prime & Graphics
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
   };
-  services.xserver.videoDrivers = [ "nvidia" ];
+  services.xserver.videoDrivers = ["nvidia"];
 
   hardware.nvidia = {
     modesetting.enable = true;

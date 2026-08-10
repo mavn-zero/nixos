@@ -9,7 +9,7 @@
     gnumake
     cmake
     python3
-    gcc
+    clang
 
     # CLI Essentials
     lazygit
@@ -27,7 +27,7 @@
     mpv
     nicotine-plus
     prismlauncher
-    swayimg
+    imv
     zathura
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
@@ -41,11 +41,13 @@
     libqalculate
 
     # System UI Fixes
-    exiftool
     fastfetch
     glycin-loaders
     loupe
     papirus-icon-theme
     adwaita-icon-theme
+
+    # CyberSec
+    exiftool
   ];
 }

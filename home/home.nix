@@ -6,12 +6,11 @@
   imports = [
     # Your individual app configs
     ./packages/kitty.nix
-    ./packages/nvim.nix
+    # ./packages/nvim.nix
     ./packages/yazi.nix
     ./packages/zathura.nix
     ./packages/zsh.nix
 
-    # Your newly separated modules
     ./packages/packages.nix
     ./packages/theme.nix
   ];
