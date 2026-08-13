@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-
-{
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
     vim
     git
@@ -22,7 +20,6 @@
     hyprpolkitagent
   ];
 
-
   fonts = {
     packages = with pkgs; [
       nerd-fonts.symbols-only
@@ -37,13 +34,15 @@
         "Cantarell"
         "Noto Sans"
       ];
-      monospace = [ "JetBrainsMono Nerd Font" ];
+      monospace = ["JetBrainsMono Nerd Font"];
     };
   };
 
   programs.steam.enable = true;
   programs.steam.remotePlay.openFirewall = false;
 
+  virtualisation.waydroid.enable = true;
+  virtualisation.waydroid.package = pkgs.waydroid-nftables;
   programs.localsend = {
     enable = true;
     openFirewall = true;

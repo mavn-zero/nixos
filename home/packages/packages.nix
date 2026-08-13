@@ -21,7 +21,7 @@
     # Media & Apps
     ani-cli
     blender
-    kdePackages.kdenlive
+    # kdePackages.kdenlive
     krita
     lollypop
     mpv

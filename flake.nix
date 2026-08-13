@@ -42,7 +42,10 @@
             home-manager.extraSpecialArgs = { inherit inputs; };
 
             home-manager.users.mavn = {
-            };
+	    	imports = [
+		./home/home.nix
+		];
+	     };
           }
 
           {

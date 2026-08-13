@@ -4,7 +4,7 @@
 
 {
   imports = [
-    # Your individual app configs
+    # individual app configs
     ./packages/kitty.nix
     # ./packages/nvim.nix
     ./packages/yazi.nix

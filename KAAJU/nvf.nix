@@ -30,6 +30,7 @@
           lua.enable = true;
           bash.enable = true;
           clang.enable = true;
+          assembly.enable = true;
         };
 
         ui = {
