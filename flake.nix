@@ -12,46 +12,42 @@
     silentSDDM.url = "github:uiriansan/SilentSDDM";
     silentSDDM.inputs.nixpkgs.follows = "nixpkgs";
 
-    caelestia-shell.url = "github:caelestia-dots/shell";
-    caelestia-shell.inputs.nixpkgs.follows = "nixpkgs";
-
     nvf.url = "github:notashelf/nvf";
   };
 
-  outputs =
-    {
-      self,
-      nixpkgs,
-      nvf,
-      zen-browser,
-      home-manager,
-      caelestia-shell,
-      ...
-    }@inputs: {
-      nixosConfigurations.KAAJU = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+  outputs = {
+    self,
+    nixpkgs,
+    nvf,
+    zen-browser,
+    home-manager,
+    ...
+  } @ inputs: {
+    nixosConfigurations.KAAJU = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
 
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./KAAJU/configuration.nix
-	  nvf.nixosModules.default
+      specialArgs = {inherit inputs;};
+      modules = [
+        ./KAAJU/configuration.nix
+        nvf.nixosModules.default
 
-          home-manager.nixosModules.home-manager {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit inputs; };
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = {inherit inputs;};
 
-            home-manager.users.mavn = {
-	    	imports = [
-		./home/home.nix
-		];
-	     };
-          }
+          home-manager.users.mavn = {
+            imports = [
+              ./home/home.nix
+            ];
+          };
+        }
 
-          {
-            nixpkgs.config.allowUnfree = true;
-          }
-        ];
-      };
+        {
+          nixpkgs.config.allowUnfree = true;
+        }
+      ];
     };
+  };
 }

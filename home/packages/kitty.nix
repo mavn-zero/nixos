@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-
-{
+{pkgs, ...}: {
   programs.kitty = {
     enable = true;
 
@@ -11,7 +9,6 @@
       italic_font = "auto";
       bold_italic_font = "auto";
 
-      # Uncomment these if 0.4 opacity makes the text too hard to read:
       text_gamma_adjustment = "1.7";
       text_contrast = 30;
 
@@ -38,14 +35,14 @@
     };
 
     extraConfig = ''
-      # 1. Dynamic colors from Colorshell/Pywal (Loads first)
-      include ~/.cache/wal/colors-kitty.conf
+            # 1. Dynamic colors from Colorshell/Wallust (Loads first)
+      include ~/.cache/wallust/colors-kitty.conf
 
-      # 2. Transparency Override (Forces 0.4 opacity AFTER the include)
-      background_opacity 0.4
+            # 2. Transparency Override (Forces 0.4 opacity AFTER the include)
+            background_opacity 0.4
 
-      # 3. Copy last output and notify
-      map ctrl+shift+g combine : launch --stdin-source=@last_cmd_output --type=clipboard : launch --type=background sh -c "notify-send 'Kitty' 'Last output captured! 󰆏' --icon=terminal -t 2000"
+            # 3. Copy last output and notify
+            map ctrl+shift+g combine : launch --stdin-source=@last_cmd_output --type=clipboard : launch --type=background sh -c "notify-send 'Kitty' 'Last output captured! 󰆏' --icon=terminal -t 2000"
     '';
   };
 }

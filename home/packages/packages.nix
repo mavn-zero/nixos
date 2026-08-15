@@ -1,6 +1,8 @@
-{ pkgs, inputs, ... }:
-
 {
+  pkgs,
+  inputs,
+  ...
+}: {
   home.packages = with pkgs; [
     # Dev Tools
     android-tools
@@ -16,7 +18,8 @@
     fzf
     trash-cli
     yt-dlp
-    inputs.caelestia-shell.packages."${pkgs.stdenv.hostPlatform.system}".with-cli
+    quickshell
+    wallust
 
     # Media & Apps
     ani-cli
@@ -33,12 +36,9 @@
 
     # Desktop Environment & Shell (Hyprland / Wayland)
     cava
-    uwsm
-    pywal16
     awww
     pamixer
     swappy
-    libqalculate
 
     # System UI Fixes
     fastfetch

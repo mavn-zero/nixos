@@ -26,6 +26,7 @@
 
           markdown.enable = false;
           nix.enable = true;
+          qml.enable = false;
           python.enable = true;
           lua.enable = true;
           bash.enable = true;

@@ -11,6 +11,7 @@
     brightnessctl
     nmap
     wl-clipboard
+    swaynotificationcenter
     cliphist
     hypridle
     hyprlock

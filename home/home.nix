@@ -1,12 +1,6 @@
-{
-  ...
-}:
-
-{
+{...}: {
   imports = [
-    # individual app configs
     ./packages/kitty.nix
-    # ./packages/nvim.nix
     ./packages/yazi.nix
     ./packages/zathura.nix
     ./packages/zsh.nix
@@ -25,13 +19,17 @@
   # This recursively symlinks everything in ./dots/hypr to ~/.config/hypr
   # xdg.configFile."hypr".source = ./dots/hypr;
 
-  # --- CORE PROGRAMS ---
+  # CORE PROGRAMS
   programs.git = {
     enable = true;
     settings.user = {
       name = "mavn-zero";
       email = "mavn.arc@gmail.com";
     };
+  };
+
+  services.swaync = {
+    enable = true;
   };
 
   programs.mpv = {

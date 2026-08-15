@@ -1,3 +1,5 @@
+local colors = dofile(os.getenv("HOME") .. "/.cache/wallust/colours.lua")
+
 hl.config({
   general = {
     gaps_in = 5,
@@ -6,8 +8,8 @@ hl.config({
     border_size = 2,
 
     col = {
-      active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-      inactive_border = "rgba(595959aa)",
+      active_border = { colors = { colors.color4 .. "ff", colors.color6 .. "ff" }, angle = 135 },
+      inactive_border = colors.bg .. "aa",
     },
 
     -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -36,8 +38,8 @@ hl.config({
 
     blur = {
       enabled = true,
-      size = 4,
-      passes = 2,
+      size = 6,
+      passes = 3,
       vibrancy = 0.1696,
     },
   },
