@@ -25,6 +25,13 @@
           enableTreesitter = true;
 
           markdown.enable = false;
+          rust = {
+            enable = true;
+            # Can only be enabled if lsp.enable = false
+            extensions.rustaceanvim.enable = false;
+            extensions.crates-nvim.enable = true;
+          };
+
           nix.enable = true;
           qml.enable = false;
           python.enable = true;
@@ -57,8 +64,8 @@
 
         theme = {
           enable = true;
-          name = "catppuccin";
-          style = "mocha";
+          name = "rose-pine"; # "base16", "catppuccin", "dracula", "everforest", "github", "gruber-darker", "gruvbox", "mellow", "mini-base16", "nord", "onedark", "oxocarbon", "rose-pine", "solarized", "solarized-osaka", "tokyonight"
+          style = "moon";
           transparent = true;
         };
 
@@ -89,6 +96,7 @@
             action = "ggVG";
             desc = "Select All";
           }
+          # navigate buffers
           {
             mode = "n";
             key = "<S-h>";
@@ -103,16 +111,33 @@
           }
           {
             mode = "n";
-            key = "<leader>ft";
-            action = "<cmd>TodoTelescope<CR>";
-            desc = "Find TODOs";
-          }
-          {
-            mode = "n";
             key = "<leader>bd";
             action = "<cmd>bdelete<CR>";
             desc = "Close Current Buffer";
           }
+          # Telescope
+          {
+            mode = "n";
+            key = "<leader>ff";
+            action = "<cmd>Telescope find_files<CR>";
+            desc = "Find Files";
+            silent = true;
+          }
+          {
+            mode = "n";
+            key = "<leader>fg";
+            action = "<cmd>Telescope live_grep<CR>";
+            desc = "Live Grep (Search Text)";
+            silent = true;
+          }
+          {
+            mode = "n";
+            key = "<leader>ft";
+            action = "<cmd>TodoTelescope<CR>";
+            desc = "Find TODOs";
+            silent = true;
+          }
+          # Window
           {
             mode = "n";
             key = "<Tab>";
@@ -178,6 +203,55 @@
             key = "]d";
             action = "<cmd>lua vim.diagnostic.goto_next()<CR>";
             desc = "Next Diagnostic";
+          }
+          # Lspsaga
+          {
+            mode = "n";
+            key = "K";
+            action = "<cmd>Lspsaga hover_doc<CR>";
+            desc = "Hover Documentation";
+            silent = true;
+          }
+          {
+            mode = "n";
+            key = "<leader>rn";
+            action = "<cmd>Lspsaga rename<CR>";
+            desc = "Rename Variable";
+            silent = true;
+          }
+          {
+            mode = "n";
+            key = "<leader>ca";
+            action = "<cmd>Lspsaga code_action<CR>";
+            desc = "Code Actions";
+            silent = true;
+          }
+          {
+            mode = "n";
+            key = "<leader>xx";
+            action = "<cmd>Trouble diagnostics toggle<CR>";
+            desc = "Toggle Trouble (Errors)";
+            silent = true;
+          }
+          # Terminal Binds
+          {
+            mode = "n";
+            key = "<leader>tt";
+            action = "<cmd>ToggleTerm direction=horizontal<CR>";
+            desc = "Toggle Bottom Terminal";
+          }
+          {
+            mode = "n";
+            key = "<leader>tf";
+            action = "<cmd>ToggleTerm direction=float<CR>";
+            desc = "Toggle Floating Terminal";
+          }
+          {
+            # Required: Lets you press Esc twice to leave terminal insert mode
+            mode = "t";
+            key = "jj";
+            action = "<C-\\><C-n>";
+            desc = "Exit Terminal Mode";
           }
         ];
 
@@ -247,7 +321,7 @@
 
         telescope.enable = true;
 
-        git.enable = true;
+        git.enable = false;
 
         autocomplete.blink-cmp.enable = true;
 
@@ -273,6 +347,13 @@
         terminal.toggleterm = {
           enable = true;
           lazygit.enable = true;
+          setupOpts = {
+            direction = "float";
+            float_opts = {
+              border = "curved";
+              winblend = 0;
+            };
+          };
         };
       };
     };

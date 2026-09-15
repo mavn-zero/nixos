@@ -1,24 +1,27 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   environment.systemPackages = with pkgs; [
-    vim
-    git
-    curl
-    wget
-    tree
-    pciutils
-    usbutils
-    lm_sensors
     brightnessctl
-    nmap
-    wl-clipboard
-    swaynotificationcenter
     cliphist
+    curl
+    git
     hypridle
     hyprlock
-    hyprsunset
-    xdg-utils
-    libnotify
     hyprpolkitagent
+    hyprsunset
+    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+    libnotify
+    lm_sensors
+    pciutils
+    tree
+    usbutils
+    wget
+    wl-clipboard
+    vim
+    xdg-utils
   ];
 
   fonts = {
@@ -42,8 +45,11 @@
   programs.steam.enable = true;
   programs.steam.remotePlay.openFirewall = false;
 
-  virtualisation.waydroid.enable = true;
-  virtualisation.waydroid.package = pkgs.waydroid-nftables;
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   programs.localsend = {
     enable = true;
     openFirewall = true;

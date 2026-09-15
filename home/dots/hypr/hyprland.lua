@@ -158,3 +158,6 @@ hl.window_rule({
   match = { class = "^blender$", title = "^Blender$" },
   float = true,
 })
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()

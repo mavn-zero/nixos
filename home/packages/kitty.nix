@@ -4,7 +4,7 @@
 
     settings = {
       font_family = "0xProto Nerd Font";
-      font_size = "10.8";
+      font_size = "12";
       bold_font = "auto";
       italic_font = "auto";
       bold_italic_font = "auto";

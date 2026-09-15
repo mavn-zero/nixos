@@ -80,7 +80,7 @@
           on = [
             "W"
           ];
-          run = ''shell 'awww img "$1" && wallust run "$1" && notify-send "Theme Updated" "Colors applied from $1"' --orphan'';
+          run = ''shell 'awww img "$1" --transition-type center && wallust run "$1" && notify-send "Theme Updated" "Colors applied from $1"' --orphan'';
           desc = "Set wallpaper and update colors";
         }
       ];

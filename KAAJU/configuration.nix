@@ -1,9 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-
-{
+{pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
     ./kaaju.nix # More Hardware configuration
@@ -12,23 +7,37 @@
     ./nvf.nix
   ];
 
-  # --- BOOT ---
   boot.loader.systemd-boot.enable = true;
+  boot.loader.timeout = 0;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelParams = [
+    "quiet"
+    "splash"
+    "rd.systemd.show_status=false"
+    "rd.udev.log_level=3"
+    "udev.log_priority=3"
+    "boot.shell_on_fail"
+  ];
+  boot.consoleLogLevel = 0;
+  boot.initrd.verbose = false;
+  boot.plymouth = {
+    enable = true;
+    theme = "breeze";
+  };
 
-  # --- NIX SETTINGS ---
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
-  # --- NETWORK ---
+
   networking.hostName = "KAAJU";
   networking.networkmanager.enable = true;
   networking.firewall.enable = true;
-  networking.firewall.allowedTCPPorts = [ 2234 ];
+  networking.firewall.allowedTCPPorts = [2234];
 
-  # --- TIME, AUDIO, BLUETOOTH, INPUT ---
+  services.power-profiles-daemon.enable = true;
+
   time.timeZone = "Asia/Kolkata";
   services.timesyncd.enable = true;
 
@@ -48,15 +57,6 @@
   services.libinput.enable = true;
   services.xserver.wacom.enable = true;
 
-  services.logind.settings.Login = {
-    lidSwitch = "ignore";
-    lidSwitchDocked = "ignore";
-    lidSwitchExternalPower = "ignore";
-    HandlePowerKey = "suspend";
-    LidSwitchIgnoreInhibit = "no";
-  };
-
-  # --- USERS ---
   programs.zsh.enable = true;
   users.users.mavn = {
     isNormalUser = true;

@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-
-{
+{pkgs, ...}: {
   programs.zsh = {
     enable = true;
     autosuggestion.enable = true;
@@ -15,14 +13,14 @@
       ];
     };
 
-    # --- ALIASES ---
+    # Aliases
     shellAliases = {
       update = "nix flake update";
       rebuild = "cd /etc/nixos && sudo nixos-rebuild switch --flake .#KAAJU";
       clean = "sudo nix-collect-garbage -d && sudo nix-store --optimise";
     };
 
-    # --- SHELL INIT ---
+    # Shell init
     initContent = ''
       export EDITOR="nvim"
       export VISUAL="nvim"
@@ -31,7 +29,7 @@
     '';
   };
 
-  # --- DECLARATIVE PROMPT & NAVIGATION ---
+  # Starship
   programs.starship.enable = true;
   programs.zoxide = {
     enable = true;

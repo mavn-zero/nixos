@@ -11,13 +11,14 @@
 
   programs.silentSDDM = {
     enable = true;
-    theme = "default";
+    theme = "rei"; # Set theme
   };
 
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
   };
+  services.hypridle.enable = true;
 
   # Environment variables related to Wayland/Hyprland
   environment.sessionVariables = {

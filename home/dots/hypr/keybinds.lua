@@ -1,5 +1,5 @@
 local terminal = "kitty"
-local fileManager = terminal .. " -e yazi"
+local fileManager = terminal .. " -e env EDITOR=nvim yazi"
 local menu = "hyprlauncher"
 local browser = "zen-beta"
 local musicPlayer = "lollypop"
@@ -28,10 +28,10 @@ hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.swap({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.swap({ direction = "right" }))
 
 -- Resize Windows (Notice the { repeating = true } parameter)
-hl.bind(mainMod .. " + CONTROL + H", hl.dsp.exec_cmd("hyprctl dispatch resizeactive -20 0"), { repeating = true })
-hl.bind(mainMod .. " + CONTROL + J", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 20"), { repeating = true })
-hl.bind(mainMod .. " + CONTROL + K", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 0 -20"), { repeating = true })
-hl.bind(mainMod .. " + CONTROL + L", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 20 0"), { repeating = true })
+hl.bind(mainMod .. " + CONTROL + H", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CONTROL + J", hl.dsp.window.resize({ x = 0, y = 20, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CONTROL + K", hl.dsp.window.resize({ x = 0, y = -20, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + CONTROL + L", hl.dsp.window.resize({ x = 20, y = 0, relative = true }), { repeating = true })
 
 -- Switch and Move Workspaces
 for i = 1, 9 do
@@ -89,3 +89,10 @@ local region_shot =
 
 hl.bind("Print", hl.dsp.exec_cmd(full_shot))
 hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd(region_shot))
+
+-- Noctalia binds
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))

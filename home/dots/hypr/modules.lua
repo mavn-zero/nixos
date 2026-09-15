@@ -8,9 +8,12 @@ hl.monitor({
 
 --Autostart
 hl.on("hyprland.start", function()
-  hl.exec_cmd("awww-daemon && swaync &")
+  -- hl.exec_cmd("awww-daemon")
+  hl.exec_cmd("wl-paste --type text --watch cliphist store")
+  hl.exec_cmd("wl-paste --type image --watch cliphist store")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
-  hl.exec_cmd("nix run /home/mavn/nixos/home/dots/mavnix")
+  hl.exec_cmd("noctalia")
+  -- hl.exec_cmd("gnome-keyring-daemon --start --component=secrets")
 end)
 
 -- Environment
