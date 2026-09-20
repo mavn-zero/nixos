@@ -28,7 +28,10 @@
 
     # Media & Apps
     ani-cli
-    blender
+    (blender.override {
+      config.cudaSupport = true;
+      config.rocmSupport = false;
+    })
     imv
     krita
     libreoffice
