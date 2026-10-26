@@ -22,16 +22,13 @@
     lazygit
     loupe # image viewer
     quickshell
+    tldr
     trash-cli
     wallust
     yt-dlp
 
     # Media & Apps
     ani-cli
-    (blender.override {
-      config.cudaSupport = true;
-      config.rocmSupport = false;
-    })
     imv
     krita
     libreoffice
@@ -52,10 +49,6 @@
 
     # System UI Fixes
     adwaita-icon-theme
-
-    # CyberSec
-    exiftool
-    nmap
   ];
 
   programs.git = {

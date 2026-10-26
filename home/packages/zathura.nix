@@ -1,24 +1,34 @@
-{ pkgs, ... }:
-
 {
-  programs.zathura = {
-    enable = true;
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  options = {
+    profiles.zathura.enable = lib.mkEnableOption "Zathura PDF viewer with transparent dark mode";
+  };
 
-    mappings = {
-      "i" = "recolor";
-    };
+  config = lib.mkIf config.profiles.zathura.enable {
+    programs.zathura = {
+      enable = true;
 
-    options = {
-      "recolor" = true;
-      "recolor-keephue" = true;
-      "selection-clipboard" = "clipboard";
+      mappings = {
+        "i" = "recolor";
+      };
 
-      "default-bg" = "rgba(30, 30, 46, 0.8)";
-      "recolor-lightcolor" = "rgba(30, 30, 46, 0.8)";
+      options = {
+        "recolor" = true;
+        "recolor-keephue" = true;
+        "selection-clipboard" = "clipboard";
 
-      "default-fg" = "#cdd6f4";
-      "recolor-darkcolor" = "#cdd6f4";
+        "default-bg" = "rgba(30, 30, 46, 0)";
 
+        "recolor-lightcolor" = "rgba(30, 30, 46, 0)";
+
+        "default-fg" = "#cdd6f4";
+
+        "recolor-darkcolor" = "#cdd6f4";
+      };
     };
   };
 }

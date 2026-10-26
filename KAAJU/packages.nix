@@ -8,6 +8,7 @@
     cliphist
     curl
     git
+    gpu-screen-recorder-gtk
     hypridle
     hyprlock
     hyprpolkitagent
@@ -23,6 +24,30 @@
     vim
     xdg-utils
   ];
+
+  programs = {
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
+    gpu-screen-recorder = {
+      enable = true;
+      # ui.enable = true;
+    };
+    localsend = {
+      enable = true;
+      openFirewall = true;
+    };
+    septabee = {
+      enable = true;
+      waylandSupport = true;
+      offline = true;
+    };
+    steam = {
+      enable = true;
+      remotePlay.openFirewall = false;
+    };
+  };
 
   fonts = {
     packages = with pkgs; [
@@ -40,18 +65,5 @@
       ];
       monospace = ["JetBrainsMono Nerd Font"];
     };
-  };
-
-  programs.steam.enable = true;
-  programs.steam.remotePlay.openFirewall = false;
-
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
-
-  programs.localsend = {
-    enable = true;
-    openFirewall = true;
   };
 }

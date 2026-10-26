@@ -1,11 +1,21 @@
 {
   description = "System flake.nix config";
 
+  nixConfig = {
+    extra-substituters = ["https://noctalia.cachix.org"];
+    extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
+  };
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
 
     noctalia = {
       url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    septabee-nix = {
+      url = "git+https://codeberg.org/JuxGD/septabee-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -33,6 +43,7 @@
     nvf,
     zen-browser,
     home-manager,
+    septabee-nix,
     ...
   } @ inputs: {
     nixosConfigurations.KAAJU = nixpkgs.lib.nixosSystem {
@@ -42,6 +53,8 @@
       modules = [
         ./KAAJU/configuration.nix
         nvf.nixosModules.default
+
+        septabee-nix.nixosModules.default
 
         home-manager.nixosModules.home-manager
         {

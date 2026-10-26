@@ -32,11 +32,6 @@
     LidSwitchIgnoreInhibit = "no";
   };
 
-  # Secret Services
-  services.gnome.gnome-keyring.enable = true;
-  programs.seahorse.enable = true;
-  security.pam.services.sddm.enableGnomeKeyring = true;
-
   # hard drive
   fileSystems."/home/mavn/data" = {
     device = "/dev/disk/by-uuid/acf98f97-1bad-4567-9282-03c8e1a040a0";
