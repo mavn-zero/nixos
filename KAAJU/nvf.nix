@@ -5,7 +5,7 @@
   ...
 }: {
   options = {
-    profiles.nvf.enable = lib.mkEnableOption "NVF Neovim configuration with LSP and Catppuccin";
+    profiles.nvf.enable = lib.mkEnableOption "NVF configuration";
   };
 
   config = lib.mkIf config.profiles.nvf.enable {
@@ -42,14 +42,15 @@
               extensions.crates-nvim.enable = true;
             };
 
-            nix.enable = true;
-            html.enable = true;
-            qml.enable = false;
-            python.enable = true;
-            lua.enable = true;
+            assembly.enable = true;
             bash.enable = true;
             clang.enable = true;
-            assembly.enable = true;
+            html.enable = true;
+            lua.enable = true;
+            nix.enable = true;
+            python.enable = true;
+            qml.enable = false;
+            tex.enable = true;
             typescript.enable = true;
           };
 
@@ -367,6 +368,7 @@
               };
             };
           };
+          extraPackages = with pkgs; [texlive.combined.scheme-full];
         };
       };
     };

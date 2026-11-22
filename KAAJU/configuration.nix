@@ -57,7 +57,7 @@
   services.xserver.wacom.enable = true;
 
   profiles.security-tools.enable = true; # Cyber Security Tools
-  profiles.nvf.enable = true;
+  profiles.nvf.enable = false;
 
   programs.zsh.enable = true;
   users.users.mavn = {

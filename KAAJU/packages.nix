@@ -17,6 +17,8 @@
     libnotify
     lm_sensors
     pciutils
+    texlive.combined.scheme-full
+    texlab
     tree
     usbutils
     wget

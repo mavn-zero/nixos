@@ -7,7 +7,7 @@
     ./packages/zsh.nix
 
     ./packages/packages.nix
-    ./packages/theme.nix
+    ./themes/theme.nix
   ];
 
   profiles.ghostty.enable = false;

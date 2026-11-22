@@ -28,24 +28,26 @@
     yt-dlp
 
     # Media & Apps
-    ani-cli
     imv
     krita
     libreoffice
     lollypop
+    modrinth-app
     mpv
     nicotine-plus
-    prismlauncher
     zathura
 
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
     # Desktop Environment & Shell
-    cava
-    uwsm # Universal window session manager, For SDDM
+    asciiquarium
     awww
+    cava
+    neo
     pamixer
+    pipes-rs
     swappy # Screenshot editor
+    uwsm # Universal window session manager, For SDDM
 
     # System UI Fixes
     adwaita-icon-theme

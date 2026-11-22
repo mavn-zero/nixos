@@ -1,4 +1,8 @@
-{config, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   # Asus laptop daemon
   services.asusd.enable = true;
 
@@ -6,6 +10,9 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
+    extraPackages = with pkgs; [
+      vulkan-loader
+    ];
   };
   services.thermald.enable = true;
   services.upower.enable = true;
