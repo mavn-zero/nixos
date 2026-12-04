@@ -3,7 +3,6 @@
     inputs.silentSDDM.nixosModules.default
   ];
 
-  services.xserver.enable = true;
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = false;
@@ -18,7 +17,9 @@
     enable = true;
     xwayland.enable = true;
   };
+
   services.hypridle.enable = true;
+  programs.hyprlock.enable = true; # sets up the PAM service
 
   # Environment variables related to Wayland/Hyprland
   environment.sessionVariables = {

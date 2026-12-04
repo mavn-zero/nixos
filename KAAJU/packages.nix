@@ -9,16 +9,12 @@
     curl
     git
     gpu-screen-recorder-gtk
-    hypridle
-    hyprlock
     hyprpolkitagent
     hyprsunset
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     libnotify
     lm_sensors
     pciutils
-    texlive.combined.scheme-full
-    texlab
     tree
     usbutils
     wget
@@ -27,7 +23,11 @@
     xdg-utils
   ];
 
+  profiles.nvf.enable = true;
+
   programs = {
+    zsh.enable = true;
+
     direnv = {
       enable = true;
       nix-direnv.enable = true;
@@ -38,7 +38,7 @@
     };
     localsend = {
       enable = true;
-      openFirewall = true;
+      openFirewall = false;
     };
     septabee = {
       enable = true;
@@ -49,23 +49,25 @@
       enable = true;
       remotePlay.openFirewall = false;
     };
+    gamemode.enable = true;
   };
 
   fonts = {
     packages = with pkgs; [
       nerd-fonts.symbols-only
-      nerd-fonts.jetbrains-mono
       cantarell-fonts
       noto-fonts
       material-symbols
-      nerd-fonts.caskaydia-cove
     ];
     fontconfig.defaultFonts = {
       sansSerif = [
         "Cantarell"
         "Noto Sans"
       ];
-      monospace = ["JetBrainsMono Nerd Font"];
+      monospace = [
+        "Noto Sans Mono"
+        "Symbols Nerd Font Mono"
+      ];
     };
   };
 }

@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [
     ./hardware-configuration.nix
     ./cyber.nix
@@ -6,68 +10,79 @@
     ./packages.nix
     ./ricing.nix
     ./nvf.nix
+    ./nix-settings.nix
   ];
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.timeout = 0;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages;
-  boot.kernelParams = [
-    "quiet"
-    "splash"
-    "rd.systemd.show_status=false"
-    "rd.udev.log_level=3"
-    "udev.log_priority=3"
-    "boot.shell_on_fail"
-  ];
-  boot.consoleLogLevel = 0;
-  boot.initrd.verbose = false;
-  boot.plymouth = {
-    enable = true;
-    theme = "breeze";
+  boot = {
+    loader = {
+      systemd-boot.enable = true;
+      timeout = 0;
+      efi.canTouchEfiVariables = true;
+    };
+    kernelParams = [
+      "quiet"
+      "splash"
+      "rd.systemd.show_status=false"
+      "rd.udev.log_level=3"
+      "udev.log_priority=3"
+      "boot.shell_on_fail"
+    ];
+    consoleLogLevel = 0;
+    initrd.verbose = false;
+    plymouth = {
+      enable = true;
+      theme = "nixos-chase";
+      themePackages = [inputs.nix-packages.packages.${pkgs.stdenv.hostPlatform.system}.plymouth-nixos-chase];
+    };
   };
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  networking.hostName = "KAAJU";
-  networking.networkmanager.enable = true;
-  networking.firewall.enable = true;
-  networking.firewall.allowedTCPPorts = [2234];
+  networking = {
+    hostName = "KAAJU";
+    networkmanager.enable = true;
+    firewall = {
+      enable = true;
+      # allowedTCPPorts = [2234]; # For Nicotine+
+      interfaces."wlan0" = {
+        allowedTCPPorts = [53317];
+        allowedUDPPorts = [53317];
+      };
+    };
+  };
 
   time.timeZone = "Asia/Kolkata";
-  services.timesyncd.enable = true;
 
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
-  services.blueman.enable = true;
 
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    jack.enable = true;
+  services = {
+    xserver.enable = true;
+
+    timesyncd.enable = true;
+    blueman.enable = true;
+
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+      jack.enable = true;
+    };
+
+    libinput.enable = true;
+    xserver.wacom.enable = true;
   };
 
-  services.libinput.enable = true;
-  services.xserver.wacom.enable = true;
-
   profiles.security-tools.enable = true; # Cyber Security Tools
-  profiles.nvf.enable = false;
+  security.rtkit.enable = true;
 
-  programs.zsh.enable = true;
   users.users.mavn = {
     isNormalUser = true;
     description = "Mavn";
     shell = pkgs.zsh;
     extraGroups = [
       "networkmanager"
+      "gamemode"
       "wheel"
-      "wireshark"
       "video"
       "render"
     ];

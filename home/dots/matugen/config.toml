@@ -1,0 +1,23 @@
+[config]
+
+[templates.kitty]
+input_path = '~/.config/matugen/templates/kitty.conf'
+output_path = '~/.cache/matugen/colors-kitty.conf'
+post_hook = 'pkill -USR1 kitty'
+
+[templates.yazi]
+input_path = '~/.config/matugen/templates/yazi.toml'
+output_path = '~/.config/yazi/theme.toml'
+
+[templates.hyprland]
+input_path = '~/.config/matugen/templates/hyprland.lua'
+output_path = '~/.cache/matugen/colors.lua'
+
+[templates.cava]
+input_path = '~/.config/matugen/templates/cava.conf'
+output_path = '~/.config/cava/themes/adaptive'
+
+[templates.neo]
+input_path = "~/.config/matugen/templates/neo.txt"
+output_path = "~/.config/neo/matugen-raw.txt"
+post_hook = "awk -F', ' 'NF==4 {printf \"%s, %d, %d, %d\\n\", $1, $2*1000/255, $3*1000/255, $4*1000/255; next} {print}' ~/.config/neo/matugen-raw.txt > ~/.config/neo/matugen.conf"

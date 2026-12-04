@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }: {
   options = {
@@ -12,8 +11,20 @@
     programs.zsh = {
       enable = true;
       enableCompletion = true;
-      autosuggestion.enable = true;
+      autosuggestion = {
+        enable = true;
+        highlight = "fg=8";
+      };
       syntaxHighlighting.enable = true;
+
+      history = {
+        size = 10000;
+        save = 10000;
+        ignoreDups = true;
+        ignoreAllDups = true;
+        ignoreSpace = true;
+        share = true;
+      };
 
       oh-my-zsh = {
         enable = true;
@@ -24,14 +35,12 @@
         ];
       };
 
-      # Aliases
       shellAliases = {
-        update = "nix flake update";
-        rebuild = "cd /etc/nixos && sudo nixos-rebuild switch --flake .#KAAJU";
-        clean = "sudo nix-collect-garbage -d && sudo nix-store --optimise";
+        update = "nix flake update --flake /etc/nixos";
+        rebuild = "nh os switch";
+        clean = "nh clean all --keep-since 7d --keep 5";
       };
 
-      # Shell init
       initContent = ''
         export EDITOR="nvim"
         export VISUAL="nvim"
@@ -40,11 +49,15 @@
       '';
     };
 
-    programs.starship.enable = true;
+    programs.starship = {
+      enable = true;
+      enableZshIntegration = true;
+    };
 
     programs.zoxide = {
       enable = true;
       enableZshIntegration = true;
+      options = ["--cmd cd"];
     };
   };
 }

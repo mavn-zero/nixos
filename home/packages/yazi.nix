@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  pkgs,
+  inputs,
   ...
 }: {
   options = {
@@ -9,23 +9,13 @@
   };
 
   config = lib.mkIf config.profiles.yazi.enable {
-    home.packages = with pkgs; [
-      trash-cli
-      libnotify
-    ];
-
     programs.yazi = {
       enable = true;
       enableZshIntegration = true;
       shellWrapperName = "y";
 
       plugins = {
-        recycle-bin = pkgs.fetchFromGitHub {
-          owner = "uhs-robert";
-          repo = "recycle-bin.yazi";
-          rev = "main";
-          sha256 = "sha256-lpxTGWA15szM5VJ+qvV2+GTg7HXiZaZfyWyjeNMsTSM=";
-        };
+        recycle-bin = inputs.yazi-recycle-bin;
       };
 
       keymap = {
@@ -57,7 +47,7 @@
           }
           {
             on = ["W"];
-            run = ''shell 'awww img "$1" --transition-type center && wallust run "$1" && notify-send "Theme Updated" "Colors applied from $1"' --orphan'';
+            run = ''shell 'awww img "$1" --transition-type center && matugen image "$1" --source-color-index 0 && notify-send "Theme Updated" "Matugen colors applied from $1"' --orphan'';
             desc = "Set wallpaper and update colors";
           }
         ];

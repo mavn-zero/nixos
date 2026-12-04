@@ -1,5 +1,5 @@
 {pkgs, ...}: let
-  cursorName = "GoogleDot-White";
+  cursorName = "MavnArc";
   cursorSize = 24;
 in {
   home.sessionVariables = {

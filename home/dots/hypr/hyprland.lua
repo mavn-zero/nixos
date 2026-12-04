@@ -68,24 +68,10 @@ hl.gesture({
 -- Example per-device config
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({
-  name = "epic-mouse-v1",
-  sensitivity = -0.5,
+  name = "gamingmousei-gaming-mouse-1",
+  -- sensitivity = -0.5,
+  scroll_factor = 2.0,
 })
-
----------------------
----- KEYBINDINGS ----
----------------------
-
-require("keybinds")
-
---------------------------------
----- WINDOWS AND WORKSPACES ----
---------------------------------
-
--- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
--- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
-
--- Example window rules that are useful
 
 local suppressMaximizeRule = hl.window_rule({
   -- Ignore maximize requests from all apps. You'll probably like this.
@@ -110,14 +96,6 @@ hl.window_rule({
 
   no_focus = true,
 })
-
--- Layer rules also return a handle.
-local overlayLayerRule = hl.layer_rule({
-  name = "no-anim-overlay",
-  match = { namespace = "^my-overlay$" },
-  no_anim = true,
-})
-overlayLayerRule:set_enabled(false)
 
 -- Hyprland-run windowrule
 hl.window_rule({
@@ -152,11 +130,24 @@ hl.window_rule({
   float = true,
 })
 
--- Blender
+-- Blender popups
 hl.window_rule({
-  name = "blender-initial",
-  match = { class = "^blender$", title = "^Blender$" },
+  name = "blender-popups-fixed",
+  match = {
+    initial_class = "^Blender$",
+    initial_title = "^(Preferences|Blender Info Log)$",
+  },
   float = true,
+  size = "1200 720",
+  max_size = "1200 720",
+  center = true,
+})
+
+-- Sky: Children of the Light
+hl.window_rule({
+  name = "sky-fullscreen",
+  match = { initial_class = "^steam_app_2325290$" },
+  fullscreen = true,
 })
 
 -- For Noctalia Color templates

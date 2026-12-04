@@ -1,0 +1,7 @@
+neo_color_version 1
+-1
+22, {{colors.primary_container.default.red}}, {{colors.primary_container.default.green}}, {{colors.primary_container.default.blue}}
+28, {{colors.secondary.default.red}}, {{colors.secondary.default.green}}, {{colors.secondary.default.blue}}
+34, {{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}
+46, {{colors.tertiary.default.red}}, {{colors.tertiary.default.green}}, {{colors.tertiary.default.blue}}
+231, {{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}}

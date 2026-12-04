@@ -21,10 +21,9 @@
     fzf
     lazygit
     loupe # image viewer
-    quickshell
     tldr
     trash-cli
-    wallust
+    matugen
     yt-dlp
 
     # Media & Apps
@@ -33,14 +32,12 @@
     libreoffice
     lollypop
     modrinth-app
-    mpv
     nicotine-plus
-    zathura
 
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
     # Desktop Environment & Shell
-    asciiquarium
+    asciiquarium-transparent
     awww
     cava
     neo
