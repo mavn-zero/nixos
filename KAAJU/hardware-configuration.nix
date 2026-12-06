@@ -4,12 +4,9 @@
 {
   config,
   lib,
-  pkgs,
   modulesPath,
   ...
-}:
-
-{
+}: {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
@@ -22,9 +19,9 @@
     "sd_mod"
     "rtsx_usb_sdmmc"
   ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
+  boot.initrd.kernelModules = [];
+  boot.kernelModules = ["kvm-intel"];
+  boot.extraModulePackages = [];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/92c9e49c-0883-4220-a280-ac86d5465f37";
@@ -41,7 +38,7 @@
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-uuid/daa3cec3-cf45-4d4e-bfbb-cf8d8cbf26fb"; }
+    {device = "/dev/disk/by-uuid/daa3cec3-cf45-4d4e-bfbb-cf8d8cbf26fb";}
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
