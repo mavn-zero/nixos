@@ -1,6 +1,7 @@
 {
   inputs,
   pkgs,
+  self,
   ...
 }: {
   imports = [
@@ -86,5 +87,6 @@
     ];
   };
 
+  system.configurationRevision = self.rev or self.dirtyRev or null;
   system.stateVersion = "25.11";
 }
