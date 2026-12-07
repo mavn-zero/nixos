@@ -1,11 +1,15 @@
-{inputs, ...}: {
+{
+  inputs,
+  lib,
+  ...
+}: {
   imports = [
     inputs.silentSDDM.nixosModules.default
   ];
 
   services.displayManager.sddm = {
     enable = true;
-    wayland.enable = false;
+    wayland.enable = lib.mkForce true;
   };
 
   programs.silentSDDM = {

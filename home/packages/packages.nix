@@ -19,8 +19,10 @@
     btop
     fastfetch
     fzf
+    grim
     lazygit
     loupe # image viewer
+    slurp
     tldr
     trash-cli
     matugen

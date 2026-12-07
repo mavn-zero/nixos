@@ -8,8 +8,30 @@ local function clear_bg(group)
   vim.api.nvim_set_hl(0, group, hl)
 end
 
+-- Helper: darken a #rrggbb hex string by a factor (0.0 = black, 1.0 = unchanged)
+local function darken(hex_str, factor)
+  if type(hex_str) ~= "string" then
+    return hex_str
+  end
+  local r, g, b = hex_str:match("^#(%x%x)(%x%x)(%x%x)$")
+  if not r then
+    return hex_str
+  end
+  return string.format(
+    "#%02x%02x%02x",
+    math.floor(tonumber(r, 16) * factor),
+    math.floor(tonumber(g, 16) * factor),
+    math.floor(tonumber(b, 16) * factor)
+  )
+end
+
+local icon_hl_cache = {}
+
 -- 1. Dynamic highlights (zero hardcoded hex colors)
 local function fix_highlights()
+  for k in pairs(icon_hl_cache) do
+    icon_hl_cache[k] = nil
+  end
   local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
   local comment = vim.api.nvim_get_hl(0, { name = "Comment", link = false })
   local diag_err = vim.api.nvim_get_hl(0, { name = "DiagnosticError", link = false })
@@ -23,13 +45,14 @@ local function fix_highlights()
   vim.api.nvim_set_hl(0, "LineNrAbove", { fg = comment.fg, bg = "NONE" })
   vim.api.nvim_set_hl(0, "LineNrBelow", { fg = comment.fg, bg = "NONE" })
 
-  -- Inactive buffer highlights (italic, transparent, colored by state)
-  vim.api.nvim_set_hl(0, "LualineBufInactive", { fg = comment.fg, bg = "NONE", italic = true })
-  vim.api.nvim_set_hl(0, "LualineBufInactiveErr", { fg = diag_err.fg, bg = "NONE", italic = true })
-  vim.api.nvim_set_hl(0, "LualineBufInactiveWarn", { fg = diag_warn.fg, bg = "NONE", italic = true })
-  vim.api.nvim_set_hl(0, "LualineBufInactiveMod", { fg = mod_green.fg, bg = "NONE", italic = true })
+  -- Other-buffers strip: plain upright text, no backgrounds.
+  -- Dim, colored by state (error / warn / modified)
+  vim.api.nvim_set_hl(0, "LualineBufInactive", { fg = comment.fg, bg = "NONE" })
+  vim.api.nvim_set_hl(0, "LualineBufInactiveErr", { fg = diag_err.fg, bg = "NONE" })
+  vim.api.nvim_set_hl(0, "LualineBufInactiveWarn", { fg = diag_warn.fg, bg = "NONE" })
+  vim.api.nvim_set_hl(0, "LualineBufInactiveMod", { fg = mod_green.fg, bg = "NONE" })
 
-  -- Hidden +N indicator highlights (no bold)
+  -- Hidden +N indicator
   vim.api.nvim_set_hl(0, "LualineBufDim", { fg = comment.fg, bg = "NONE" })
   vim.api.nvim_set_hl(0, "LualineBufErr", { fg = diag_err.fg, bg = "NONE" })
   vim.api.nvim_set_hl(0, "LualineBufWarn", { fg = diag_warn.fg, bg = "NONE" })
@@ -48,10 +71,12 @@ local function fix_highlights()
   end
 end
 
--- 2. Yazi-inspired Lualine inheriting your active theme's colors
+-- 2. Yazi-style Lualine: [mode | active file] pill left, [percent | position] pill right,
+--    other buffers and diagnostics as plain text in between
 local pill_left = vim.fn.nr2char(0xe0b6)
 local pill_right = vim.fn.nr2char(0xe0b4)
 local icon_ro = " " .. vim.fn.nr2char(0xf023)
+local icon_mod = " " .. vim.fn.nr2char(0x25cf)
 local icon_err = vim.fn.nr2char(0xf057) .. " "
 local icon_warn = vim.fn.nr2char(0xf071) .. " "
 
@@ -60,20 +85,19 @@ local function esc(s)
   return (s:gsub("%%", "%%%%"))
 end
 
-local function current_mode_key()
-  local m = vim.api.nvim_get_mode().mode
-  if m:sub(1, 1) == "i" then
-    return "insert"
-  elseif m == "v" or m == "V" or m == "\22" then
-    return "visual"
-  elseif m:sub(1, 1) == "R" then
-    return "replace"
-  elseif m:sub(1, 1) == "c" then
-    return "command"
-  elseif m:sub(1, 1) == "t" then
-    return "terminal"
+-- Background of the dark half of the pills (set in setup_lualine from the theme)
+local pill_surface = "NONE"
+
+-- Statusline fragment that colors a file icon with its own devicon color
+-- (drawn on the pill's dark half, so it needs that background)
+local function icon_hl(color)
+  local key = color:gsub("#", "")
+  local name = "LualineIcon_" .. key
+  if not icon_hl_cache[name] then
+    vim.api.nvim_set_hl(0, name, { fg = color, bg = pill_surface })
+    icon_hl_cache[name] = true
   end
-  return "normal"
+  return "%#" .. name .. "#"
 end
 
 -- One diagnostic.count() call instead of two diagnostic.get() calls per buffer per redraw
@@ -89,17 +113,16 @@ local function buf_state(bufnr)
   return "clean"
 end
 
--- Last listed buffer you were in, so the pill doesn't jump to the first buffer
+-- Last listed buffer you were in, so the pill doesn't jump to another buffer
 -- whenever focus is in neo-tree, a terminal, help, etc.
 local last_listed
 
-local function render_status_buffers()
+local function buffer_context()
   local listed = vim.fn.getbufinfo({ buflisted = 1 })
   if #listed == 0 then
-    return ""
+    return nil
   end
 
-  local ok_icons, devicons = pcall(require, "nvim-web-devicons")
   local current = vim.api.nvim_get_current_buf()
   if vim.fn.buflisted(current) == 1 then
     last_listed = current
@@ -114,13 +137,49 @@ local function render_status_buffers()
       break
     end
   end
+  return listed, cur_idx
+end
 
-  local active_hls = {
-    err = "%#LualineBufActiveErr#",
-    warn = "%#LualineBufActiveWarn#",
-    mod = "%#LualineBufActiveMod#",
-    clean = "%#LualineBufActive#",
-  }
+local function file_name(buf, max)
+  local full = vim.fn.fnamemodify(buf.name, ":t")
+  local name = full ~= "" and full or "[No Name]"
+  if vim.fn.strdisplaywidth(name) > max then
+    name = vim.fn.strcharpart(name, 0, max - 1) .. "…"
+  end
+  return name, full
+end
+
+-- Dark half of the left pill: icon + active file name (+ read-only / modified marks)
+local function render_active_buffer()
+  local listed, cur_idx = buffer_context()
+  if not listed then
+    return "%#LualineBufPillText#nvim"
+  end
+
+  local buf = listed[cur_idx]
+  local name, full = file_name(buf, 30)
+
+  local icon = ""
+  local ok_icons, devicons = pcall(require, "nvim-web-devicons")
+  if ok_icons and full ~= "" then
+    local ext = vim.fn.fnamemodify(full, ":e")
+    local ic, color = devicons.get_icon_color(full, ext, { default = true })
+    if ic then
+      icon = (color and icon_hl(color) or "") .. ic .. " "
+    end
+  end
+
+  local ro = vim.bo[buf.bufnr].readonly and icon_ro or ""
+  local mod = vim.bo[buf.bufnr].modified and ("%#LualineBufPillMod#" .. icon_mod) or ""
+  return icon .. "%#LualineBufPillText#" .. esc(name) .. ro .. mod
+end
+
+-- Plain-text strip of the other open buffers (empty when only one file is open)
+local function render_other_buffers()
+  local listed, cur_idx = buffer_context()
+  if not listed or #listed < 2 then
+    return ""
+  end
 
   local inactive_hls = {
     err = "%#LualineBufInactiveErr#",
@@ -129,54 +188,16 @@ local function render_status_buffers()
     clean = "%#LualineBufInactive#",
   }
 
-  local function format_buf(buf, is_cur)
-    local bufnr = buf.bufnr
-    local full_name = vim.fn.fnamemodify(buf.name, ":t")
-    local name = full_name ~= "" and full_name or "[No Name]"
+  -- Rough room left between the left pill and the right-hand items
+  local active_name = file_name(listed[cur_idx], 30)
+  local left_used = 6 + vim.fn.strdisplaywidth(active_name) + 8
+  local max_width = vim.o.columns - left_used - 36
 
-    if not is_cur and vim.fn.strdisplaywidth(name) > 14 then
-      name = vim.fn.strcharpart(name, 0, 13) .. "…"
-    end
-
-    local icon = ""
-    if is_cur and ok_icons and full_name ~= "" then
-      local ext = vim.fn.fnamemodify(full_name, ":e")
-      local ic = devicons.get_icon(full_name, ext, { default = true })
-      if ic then
-        icon = ic .. " "
-      end
-    end
-
-    local ro = vim.bo[bufnr].readonly and icon_ro or ""
-    local state = buf_state(bufnr)
-    local shown_name = esc(name)
-
-    if is_cur then
-      local merge_cap = "%#LualineModeToBuf_" .. current_mode_key() .. "#" .. pill_right
-      local text = merge_cap
-        .. active_hls[state]
-        .. " "
-        .. icon
-        .. shown_name
-        .. ro
-        .. " %#LualineBufActiveCap#"
-        .. pill_right
-      return text, vim.fn.strdisplaywidth(icon .. name .. ro) + 4
-    else
-      local text = inactive_hls[state] .. shown_name .. ro
-      return text, vim.fn.strdisplaywidth(name .. ro)
-    end
-  end
-
-  -- 1. Pinned active buffer (merged with mode pill)
-  local active_text, used = format_buf(listed[cur_idx], true)
-  local visible = { active_text }
-
-  -- 2. Rotating strip of up to 4 inactive buffers
-  local max_others = 4
-  local max_width = math.max(20, vim.o.columns - 38)
+  local visible = {}
+  local used = 0
   local sep = "  "
   local sep_w = 2
+  local max_others = 4
   local total_others = #listed - 1
   local shown = 0
 
@@ -185,13 +206,15 @@ local function render_status_buffers()
       break
     end
     local idx = ((cur_idx - 1 + offset) % #listed) + 1
-    local text, w = format_buf(listed[idx], false)
-    local will_have_more = (shown + 1) < total_others
-    local reserve = will_have_more and 5 or 0
+    local buf = listed[idx]
+    local name = file_name(buf, 14)
+    local ro = vim.bo[buf.bufnr].readonly and icon_ro or ""
+    local w = vim.fn.strdisplaywidth(name .. ro) + (shown > 0 and sep_w or 0)
+    local reserve = ((shown + 1) < total_others) and 5 or 0
 
-    if used + sep_w + w + reserve <= max_width then
-      table.insert(visible, text)
-      used = used + sep_w + w
+    if used + w + reserve <= max_width then
+      table.insert(visible, inactive_hls[buf_state(buf.bufnr)] .. esc(name) .. ro)
+      used = used + w
       shown = shown + 1
     else
       break
@@ -225,7 +248,7 @@ local function render_status_buffers()
       hl = "%#LualineBufDim#"
     end
 
-    suffix = "  " .. hl .. "+" .. hidden
+    suffix = (#visible > 0 and sep or "") .. hl .. "+" .. hidden
   end
 
   return table.concat(visible, sep) .. suffix
@@ -238,34 +261,33 @@ local function setup_lualine()
     return
   end
 
-  local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
-  local diag_err = vim.api.nvim_get_hl(0, { name = "DiagnosticError", link = false })
-  local diag_warn = vim.api.nvim_get_hl(0, { name = "DiagnosticWarn", link = false })
-  local mod_green = vim.api.nvim_get_hl(0, { name = "String", link = false })
-
   -- Reload lualine's auto theme fresh so it reflects any theme change
   package.loaded["lualine.themes.auto"] = nil
   local auto_theme = require("lualine.themes.auto")
 
-  -- Grab the theme's secondary surface color before clearing b.bg
-  local surface_bg = (auto_theme.normal and auto_theme.normal.b and auto_theme.normal.b.bg) or "NONE"
-  vim.api.nvim_set_hl(0, "LualineBufActive", { fg = normal.fg, bg = surface_bg, bold = true })
-  vim.api.nvim_set_hl(0, "LualineBufActiveErr", { fg = diag_err.fg, bg = surface_bg, bold = true })
-  vim.api.nvim_set_hl(0, "LualineBufActiveWarn", { fg = diag_warn.fg, bg = surface_bg, bold = true })
-  vim.api.nvim_set_hl(0, "LualineBufActiveMod", { fg = mod_green.fg, bg = surface_bg, bold = true })
-  vim.api.nvim_set_hl(0, "LualineBufActiveCap", { fg = surface_bg, bg = "NONE" })
-
-  -- Create seamless mode -> active buffer transition caps for each mode
-  for _, mode in ipairs({ "normal", "insert", "visual", "replace", "command", "terminal" }) do
-    local mode_bg = (auto_theme[mode] and auto_theme[mode].a and auto_theme[mode].a.bg) or surface_bg
-    vim.api.nvim_set_hl(0, "LualineModeToBuf_" .. mode, { fg = mode_bg, bg = surface_bg })
+  local function hex(n)
+    return n and string.format("#%06x", n) or nil
   end
 
-  -- "terminal" added: without it the b/c sections keep a background in terminal buffers
+  -- Dark half of the pills: darken the theme's secondary surface color
+  local surface = auto_theme.normal and auto_theme.normal.b and auto_theme.normal.b.bg
+  if not surface or surface == "NONE" then
+    surface = hex(vim.api.nvim_get_hl(0, { name = "Visual", link = false }).bg)
+  end
+  pill_surface = surface and darken(surface, 0.55) or "NONE"
+  for k in pairs(icon_hl_cache) do
+    icon_hl_cache[k] = nil
+  end
+
+  local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
+  vim.api.nvim_set_hl(0, "LualineBufPillText", { fg = normal.fg, bg = pill_surface })
+  vim.api.nvim_set_hl(0, "LualineBufPillMod", { fg = normal.fg, bg = pill_surface })
+
+  -- b = dark half of the pills, c (other buffers, diagnostics) stays transparent in every mode
   for _, mode in ipairs({ "normal", "insert", "visual", "replace", "command", "terminal", "inactive" }) do
     if auto_theme[mode] then
       if auto_theme[mode].b then
-        auto_theme[mode].b.bg = "NONE"
+        auto_theme[mode].b.bg = pill_surface
       end
       if auto_theme[mode].c then
         auto_theme[mode].c.bg = "NONE"
@@ -287,17 +309,22 @@ local function setup_lualine()
           fmt = function(str)
             return str:sub(1, 3)
           end,
-          separator = { left = pill_left, right = "" },
+          separator = { left = pill_left, right = pill_right },
           padding = { left = 1, right = 1 },
         },
       },
       lualine_b = {
         {
-          render_status_buffers,
-          padding = { left = 0, right = 0 },
+          render_active_buffer,
+          separator = { right = pill_right },
+          padding = { left = 1, right = 1 },
         },
       },
       lualine_c = {
+        {
+          render_other_buffers,
+          padding = { left = 1, right = 0 },
+        },
         {
           function()
             local reg = vim.fn.reg_recording()
@@ -318,7 +345,8 @@ local function setup_lualine()
       lualine_y = {
         {
           "progress",
-          padding = { left = 1, right = 2 },
+          separator = { left = pill_left },
+          padding = { left = 1, right = 1 },
         },
       },
       lualine_z = {

@@ -1,6 +1,9 @@
 {...}: {
   nix.settings = {
+    warn-dirty = false;
     experimental-features = ["nix-command" "flakes"];
+
+    trusted-users = ["root" "mavn"];
 
     extra-substituters = ["https://noctalia.cachix.org"];
     extra-trusted-public-keys = [

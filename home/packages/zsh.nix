@@ -35,17 +35,15 @@
         ];
       };
 
-      shellAliases = {
-        update = "nix flake update --flake /etc/nixos";
-        rebuild = "nh os switch";
-        clean = "nh clean all --keep-since 7d --keep 5";
-      };
-
       initContent = ''
         export EDITOR="nvim"
         export VISUAL="nvim"
         export SUDO_EDITOR="nvim"
         export MANPAGER="nvim +Man!"
+
+        nos() {
+          nh os "''${1:-switch}" "''${@:2}" -- --quiet
+        }
       '';
     };
 

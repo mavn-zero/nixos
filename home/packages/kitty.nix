@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }: {
   options = {
@@ -19,9 +18,6 @@
         bold_font = "auto";
         italic_font = "auto";
         bold_italic_font = "auto";
-
-        text_gamma_adjustment = "1.7";
-        text_contrast = 30;
 
         cursor_trail = 1;
         cursor_trail_start_threshold = 0;

@@ -12,6 +12,7 @@
     enable32Bit = true;
     extraPackages = with pkgs; [
       vulkan-loader
+      intel-media-driver
     ];
   };
   services.thermald.enable = true;

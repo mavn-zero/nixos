@@ -28,11 +28,10 @@
       "boot.shell_on_fail"
     ];
     consoleLogLevel = 0;
-    initrd.verbose = false;
     plymouth = {
       enable = true;
-      theme = "nixos-chase";
-      themePackages = [inputs.nix-packages.packages.${pkgs.stdenv.hostPlatform.system}.plymouth-nixos-chase];
+      theme = "nixos-chase-glitch";
+      themePackages = [inputs.nix-packages.packages.${pkgs.stdenv.hostPlatform.system}.plymouth-nixos-chase-glitch];
     };
   };
 
@@ -65,7 +64,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
 
     libinput.enable = true;

@@ -349,7 +349,7 @@ in {
             };
           };
 
-          extraPackages = with pkgs; [texlive.combined.scheme-medium];
+          extraPackages = with pkgs; [texliveMedium];
         };
       };
     };

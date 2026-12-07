@@ -4,6 +4,7 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
+    adw-gtk3
     brightnessctl
     cliphist
     curl
@@ -26,6 +27,7 @@
   profiles.nvf.enable = true;
 
   programs = {
+    dconf.enable = true;
     zsh.enable = true;
 
     direnv = {

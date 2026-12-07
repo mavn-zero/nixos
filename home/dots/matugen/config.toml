@@ -21,3 +21,12 @@ output_path = '~/.config/cava/themes/adaptive'
 input_path = "~/.config/matugen/templates/neo.txt"
 output_path = "~/.config/neo/matugen-raw.txt"
 post_hook = "awk -F', ' 'NF==4 {printf \"%s, %d, %d, %d\\n\", $1, $2*1000/255, $3*1000/255, $4*1000/255; next} {print}' ~/.config/neo/matugen-raw.txt > ~/.config/neo/matugen.conf"
+
+[templates.gtk3]
+input_path = '~/.config/matugen/templates/gtk-colors.css'
+output_path = '~/.config/gtk-3.0/colors.css'
+post_hook = '''dconf write /org/gnome/desktop/interface/gtk-theme "''" && dconf write /org/gnome/desktop/interface/gtk-theme "'adw-gtk3-dark'"'''
+
+[templates.gtk4]
+input_path = '~/.config/matugen/templates/gtk-colors.css'
+output_path = '~/.config/gtk-4.0/colors.css'
