@@ -42,7 +42,7 @@
         export MANPAGER="nvim +Man!"
 
         nos() {
-          nh os "''${1:-switch}" "''${@:2}" -- --quiet
+          nh os "''${1:-switch}" "''${@:2}" -- --quiet --no-build-output
         }
       '';
     };

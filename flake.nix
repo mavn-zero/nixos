@@ -60,7 +60,7 @@
     nixosConfigurations.KAAJU = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
-      specialArgs = {inherit inputs;};
+      specialArgs = {inherit inputs self;};
       modules = [
         ./KAAJU/configuration.nix
         nvf.nixosModules.default

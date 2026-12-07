@@ -4,6 +4,8 @@
   self,
   ...
 }: {
+  system.nixos.tags = ["26.11--qol-tags"];
+
   imports = [
     ./hardware-configuration.nix
     ./cyber.nix
@@ -87,6 +89,6 @@
     ];
   };
 
-  system.configurationRevision = self.rev or self.dirtyRev or null;
+  system.configurationRevision = self.shortRev or self.dirtyShortRev or null;
   system.stateVersion = "25.11";
 }
