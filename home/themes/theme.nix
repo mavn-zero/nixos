@@ -1,6 +1,6 @@
 {pkgs, ...}: let
   cursorName = "MavnArc";
-  cursorSize = 24;
+  cursorSize = 20;
 in {
   home.sessionVariables = {
     XCURSOR_THEME = cursorName;

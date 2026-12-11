@@ -16,10 +16,11 @@
     clippy
 
     # CLI Essentials
-    btop
+    btop-cuda
     fastfetch
     fzf
     grim
+    hyprmag
     lazygit
     loupe # image viewer
     slurp
@@ -52,19 +53,21 @@
     adwaita-icon-theme
   ];
 
-  programs.git = {
-    enable = true;
-    settings.user = {
-      name = "mavn-zero";
-      email = "mavn.arc@gmail.com";
+  programs = {
+    git = {
+      enable = true;
+      settings.user = {
+        name = "mavn-zero";
+        email = "mavn.arc@gmail.com";
+      };
     };
-  };
 
-  programs.mpv = {
-    enable = true;
-    config = {
-      save-position-on-quit = true;
-      hwdec = "auto";
+    mpv = {
+      enable = true;
+      config = {
+        save-position-on-quit = true;
+        hwdec = "auto";
+      };
     };
   };
 }

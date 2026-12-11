@@ -35,6 +35,10 @@
         ];
       };
 
+      shellAliases = {
+        neo = "neo -a -D -C ~/.config/neo/matugen.conf";
+      };
+
       initContent = ''
         export EDITOR="nvim"
         export VISUAL="nvim"
@@ -42,7 +46,7 @@
         export MANPAGER="nvim +Man!"
 
         nos() {
-          nh os "''${1:-switch}" "''${@:2}" -- --quiet --no-build-output
+          nh os "''${1:-switch}" "''${@:2}" -- --quiet
         }
       '';
     };

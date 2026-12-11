@@ -72,3 +72,25 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almo
 hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
+
+local shader_path = os.getenv("HOME") .. "/.config/hypr/shaders/vibrance.glsl"
+local shader_on = true
+
+hl.config({
+  decoration = {
+    screen_shader = shader_path,
+  },
+  render = {
+    -- Keeps the shader active in fullscreen games like CS2
+    direct_scanout = 0,
+  },
+})
+
+hl.bind("SUPER + SHIFT + V", function()
+  shader_on = not shader_on
+  hl.config({
+    decoration = {
+      screen_shader = shader_on and shader_path or "",
+    },
+  })
+end)

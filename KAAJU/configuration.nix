@@ -4,7 +4,7 @@
   self,
   ...
 }: {
-  system.nixos.tags = ["26.11--qol-tags"];
+  system.nixos.tags = ["26.11--Vibrance-filter"];
 
   imports = [
     ./hardware-configuration.nix

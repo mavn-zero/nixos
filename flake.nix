@@ -12,7 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    noctalia.url = "github:noctalia-dev/noctalia/v5.7.0";
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 

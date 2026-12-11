@@ -11,6 +11,7 @@
   config = lib.mkIf config.profiles.security-tools.enable {
     environment.systemPackages = with pkgs; [
       exiftool
+      keepassxc
       nmap
       patchelf
     ];

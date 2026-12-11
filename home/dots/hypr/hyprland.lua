@@ -70,7 +70,7 @@ hl.gesture({
 hl.device({
   name = "gamingmousei-gaming-mouse-1",
   -- sensitivity = -0.5,
-  scroll_factor = 2.0,
+  -- scroll_factor = 2.0,
 })
 
 local suppressMaximizeRule = hl.window_rule({
