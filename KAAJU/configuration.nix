@@ -4,7 +4,7 @@
   self,
   ...
 }: {
-  system.nixos.tags = ["26.11--Vibrance-filter"];
+  system.nixos.tags = ["26.11--LTS"];
 
   imports = [
     ./hardware-configuration.nix

@@ -30,3 +30,11 @@ post_hook = '''dconf write /org/gnome/desktop/interface/gtk-theme "''" && dconf 
 [templates.gtk4]
 input_path = '~/.config/matugen/templates/gtk-colors.css'
 output_path = '~/.config/gtk-4.0/colors.css'
+
+[templates.zen]
+input_path = "~/.config/matugen/templates/zen.css"
+output_path = "~/.cache/matugen/zen-colors.css"
+
+[templates.btop]
+input_path = "~/.config/matugen/templates/btop.theme"
+output_path = "~/.config/btop/themes/matugen.theme"

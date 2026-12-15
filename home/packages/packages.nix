@@ -6,6 +6,7 @@
   home.packages = with pkgs; [
     # Dev Tools
     android-tools
+    ffmpeg
     scrcpy
     python3
     clang
@@ -20,7 +21,6 @@
     fastfetch
     fzf
     grim
-    hyprmag
     lazygit
     loupe # image viewer
     slurp
@@ -33,10 +33,12 @@
     imv
     krita
     libreoffice
-    lollypop
-    modrinth-app
-    nicotine-plus
+    # lollypop
+    # modrinth-app
+    # nicotine-plus
+    zenity
 
+    inputs.iris.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
 
     # Desktop Environment & Shell

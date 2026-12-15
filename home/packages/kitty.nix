@@ -91,7 +91,7 @@
 
         include ~/.cache/matugen/colors-kitty.conf
 
-        background_opacity 0.4
+        background_opacity 0
         tab_bar_background none
 
         # Copy last output and notify

@@ -1,0 +1,5 @@
+:root {
+  --matugen-bg: {{colors.surface.default.hex}};
+  --matugen-accent: {{colors.primary.default.hex}};
+  --matugen-fg: {{colors.on_surface.default.hex}};
+}

@@ -97,6 +97,5 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("noctalia msg panel-toggle launch
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 
-hl.bind(mainMod .. " + Z", function()
-  hl.exec_cmd("pkill hyprmag || hyprmag -r 150 -s 2.5")
-end, { description = "Toggle hyprmag lens" })
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("iris"))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("iris -c"))

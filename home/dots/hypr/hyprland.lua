@@ -152,3 +152,10 @@ hl.window_rule({
 
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
+
+-- for iris
+hl.config({
+  layerrule = {
+    "no_anim on, match:namespace iris",
+  },
+})

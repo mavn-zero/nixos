@@ -12,6 +12,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    iris.url = "github:mavn-zero/iris";
+
     noctalia.url = "github:noctalia-dev/noctalia/v5.7.0";
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
@@ -50,11 +52,12 @@
 
   outputs = {
     self,
+    iris,
+    home-manager,
     nixpkgs,
     nvf,
-    zen-browser,
-    home-manager,
     septabee-nix,
+    zen-browser,
     ...
   } @ inputs: {
     nixosConfigurations.KAAJU = nixpkgs.lib.nixosSystem {
