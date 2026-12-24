@@ -3,7 +3,7 @@
     warn-dirty = false;
     experimental-features = ["nix-command" "flakes"];
 
-    trusted-users = ["root" "mavn"];
+    trusted-users = ["root"];
 
     extra-substituters = ["https://noctalia.cachix.org"];
     extra-trusted-public-keys = [

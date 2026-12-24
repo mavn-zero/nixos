@@ -11,18 +11,18 @@
     python3
     clang
     rustc
-    cargo
-    rust-analyzer
-    rustfmt
-    clippy
 
     # CLI Essentials
+    bat
     btop-cuda
+    eza
     fastfetch
+    fd
     fzf
     grim
+    jq
     lazygit
-    loupe # image viewer
+    ripgrep
     slurp
     tldr
     trash-cli
@@ -30,7 +30,7 @@
     yt-dlp
 
     # Media & Apps
-    imv
+    swayimg
     krita
     libreoffice
     # lollypop
@@ -49,7 +49,7 @@
     pamixer
     pipes-rs
     swappy # Screenshot editor
-    uwsm # Universal window session manager, For SDDM
+    # uwsm # Universal window session manager, For SDDM
 
     # System UI Fixes
     adwaita-icon-theme

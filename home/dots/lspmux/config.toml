@@ -1,0 +1,2 @@
+pass_environment = ["PATH", "RUST_SRC_PATH"]
+# instance_timeout = 1800 # keep idle LSPs warm for 30 min (default is 300s)

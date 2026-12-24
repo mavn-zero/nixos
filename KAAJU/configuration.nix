@@ -4,7 +4,7 @@
   self,
   ...
 }: {
-  system.nixos.tags = ["26.11--LTS"];
+  system.nixos.tags = ["26.11-nvf-upgraded"];
 
   imports = [
     ./hardware-configuration.nix
@@ -12,7 +12,7 @@
     ./kaaju.nix # More Hardware configuration
     ./packages.nix
     ./ricing.nix
-    ./nvf.nix
+    ./nvf
     ./nix-settings.nix
   ];
 
@@ -44,7 +44,7 @@
     firewall = {
       enable = true;
       # allowedTCPPorts = [2234]; # For Nicotine+
-      interfaces."wlan0" = {
+      interfaces."wlo1" = {
         allowedTCPPorts = [53317];
         allowedUDPPorts = [53317];
       };

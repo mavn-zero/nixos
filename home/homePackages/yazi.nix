@@ -47,7 +47,7 @@
           }
           {
             on = ["W"];
-            run = ''shell 'awww img "$1" --transition-type center && matugen image "$1" --source-color-index 0 && notify-send "Theme Updated" "Matugen colors applied from $1"' --orphan'';
+            run = ''shell 'awww img %s --transition-type random && matugen image "%s" --source-color-index 0 && notify-send "Theme Updated" "Matugen colors applied from %s" || { echo ""; read -p "Command failed. Press Enter to exit..."; }' --orphan'';
             desc = "Set wallpaper and update colors";
           }
         ];

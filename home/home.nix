@@ -1,16 +1,14 @@
 {...}: {
   imports = [
-    ./packages/ghostty.nix
-    ./packages/kitty.nix
-    ./packages/yazi.nix
-    ./packages/zathura.nix
-    ./packages/zsh.nix
+    ./homePackages/kitty.nix
+    ./homePackages/yazi.nix
+    ./homePackages/zathura.nix
+    ./homePackages/zsh.nix
 
-    ./packages/packages.nix
+    ./homePackages/homePackages.nix
     ./themes/theme.nix
   ];
 
-  profiles.ghostty.enable = false;
   profiles.kitty.enable = true;
   profiles.yazi.enable = true;
   profiles.zathura.enable = true;

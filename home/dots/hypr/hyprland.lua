@@ -150,8 +150,6 @@ hl.window_rule({
   fullscreen = true,
 })
 
--- For Noctalia Color templates
-require("noctalia").apply_theme()
 
 -- for iris
 hl.config({

@@ -1,6 +1,18 @@
 {
   "diagnostics": {
-    "globals": ["hl", "vim"]
+    "globals": [
+      "hl",
+      "vim",
+      "augroup",
+      "darken",
+      "fix_highlights",
+      "icon_hl_cache",
+      "setup_lualine"
+    ],
+    "disable": [
+      "unused-function",
+      "unused-local"
+    ]
   },
   "workspace": {
     "library": [
