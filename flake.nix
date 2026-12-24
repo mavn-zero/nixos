@@ -22,7 +22,7 @@
     };
 
     nvf = {
-      url = "github:notashelf/nvf";
+      url = "github:mavn-zero/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -52,7 +52,6 @@
     self,
     home-manager,
     nixpkgs,
-    nvf,
     septabee-nix,
     ...
   } @ inputs: {
@@ -62,7 +61,6 @@
       specialArgs = {inherit inputs self;};
       modules = [
         ./KAAJU/configuration.nix
-        nvf.nixosModules.default
 
         septabee-nix.nixosModules.default
 

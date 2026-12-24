@@ -12,7 +12,6 @@
     ./kaaju.nix # More Hardware configuration
     ./packages.nix
     ./ricing.nix
-    ./nvf
     ./nix-settings.nix
   ];
 
@@ -87,6 +86,16 @@
       "video"
       "render"
     ];
+  };
+
+  systemd.user.services.lspmux = {
+    description = "Language server multiplexer";
+    wantedBy = ["default.target"];
+    serviceConfig = {
+      ExecStart = "${pkgs.lspmux}/bin/lspmux server";
+      Restart = "on-failure";
+      RestartSec = 1;
+    };
   };
 
   system.configurationRevision = self.shortRev or self.dirtyShortRev or null;

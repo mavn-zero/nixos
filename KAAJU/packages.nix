@@ -13,6 +13,7 @@
     hyprpolkitagent
     hyprsunset
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.nvf.packages.${pkgs.stdenv.hostPlatform.system}.default
     libnotify
     lm_sensors
     pciutils
@@ -23,8 +24,6 @@
     vim
     xdg-utils
   ];
-
-  profiles.nvf.enable = true;
 
   programs = {
     dconf.enable = true;
